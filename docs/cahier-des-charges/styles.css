@@ -20,7 +20,8 @@
   --shop: #0D9488;
   --company: #4F46E5;
   --courier: #16A34A;
-  --admin: #DB2777;
+  --admin: #7C3AED;
+  --primary-bright: #2563EB;
 }
 
 @page { size: A4; margin: 22mm 16mm 20mm 16mm; }
@@ -79,24 +80,24 @@ h1, h2, h3, h4 { break-after: avoid; }
   page: cover;
   height: 297mm; width: 210mm;
   position: relative; overflow: hidden;
-  background: linear-gradient(150deg, #2563EB 0%, #1E3A8A 50%, #14245C 100%);
-  color: #fff;
+  background: linear-gradient(170deg, #FFFFFF 0%, #F3F7FF 55%, #DFE8FF 100%);
+  color: var(--ink);
   padding: 18mm 18mm 16mm;
   display: flex; flex-direction: column;
 }
 .cover::before {
   content: ""; position: absolute; right: -60mm; top: 70mm;
   width: 190mm; height: 190mm; border-radius: 50%;
-  border: 26mm solid rgba(249, 115, 22, 0.12);
+  border: 26mm solid rgba(249, 115, 22, 0.09);
 }
 .cover::after {
   content: ""; position: absolute; left: -40mm; bottom: -50mm;
   width: 130mm; height: 130mm; border-radius: 50%;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(37, 99, 235, 0.06);
 }
 .cover-top { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2; }
 .logo-box {
-  background: #fff; border-radius: 4mm; padding: 3mm 5mm;
+  background: transparent; padding: 0;
   display: flex; align-items: center; justify-content: center; height: 22mm;
 }
 .logo-box img { max-height: 15mm; max-width: 72mm; }
@@ -106,34 +107,34 @@ h1, h2, h3, h4 { break-after: avoid; }
   padding: 1mm 3mm; border-radius: 1.5mm; letter-spacing: 1px;
 }
 .emsi-fallback .txt { color: #0F172A; font-size: 7pt; line-height: 1.25; font-weight: 600; max-width: 40mm; }
-.cover-school { text-align: right; font-size: 9pt; opacity: .9; line-height: 1.5; }
+.cover-school { text-align: right; font-size: 9pt; color: var(--text); line-height: 1.5; }
 .cover-mid { margin-top: 32mm; position: relative; z-index: 2; }
 .cover-kicker {
   display: inline-block; font-size: 9pt; letter-spacing: 3px; text-transform: uppercase;
   background: var(--accent); color: #fff; padding: 1.5mm 4mm; border-radius: 10mm; font-weight: 700;
 }
-.cover h1 { color: #fff; font-size: 40pt; margin: 6mm 0 2mm; letter-spacing: -1px; font-weight: 800; }
+.cover h1 { color: var(--primary); font-size: 40pt; margin: 6mm 0 2mm; letter-spacing: -1px; font-weight: 800; }
 .cover h1 span { color: var(--accent); }
-.cover .tagline { font-size: 14pt; opacity: .92; margin: 0 0 8mm; max-width: 150mm; }
-.cover .product-logo { background: #fff; display: inline-flex; padding: 4mm 6mm; border-radius: 5mm; margin-bottom: 6mm; }
-.cover .product-logo img { height: 24mm; }
+.cover .tagline { font-size: 14pt; color: var(--text); margin: 0 0 8mm; max-width: 150mm; }
+.cover .product-logo { background: transparent; display: inline-flex; padding: 0; margin-left: -2mm; margin-bottom: 6mm; }
+.cover .product-logo img { height: 30mm; }
 .cover-chips { display: flex; gap: 2.5mm; flex-wrap: wrap; margin-top: 2mm; }
 .cover-chips span {
-  border: 1px solid rgba(255,255,255,.35); border-radius: 10mm; padding: 1.2mm 3.5mm; font-size: 8.5pt;
+  border: 1px solid #BFD0F5; background: rgba(255,255,255,.7); color: var(--primary); border-radius: 10mm; padding: 1.2mm 3.5mm; font-size: 8.5pt;
 }
 .cover-bottom { margin-top: auto; position: relative; z-index: 2; }
 .cover-team {
   display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.4mm; margin-bottom: 7mm;
 }
 .cover-team div {
-  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16);
+  background: rgba(255,255,255,.85); border: 1px solid #D5E0F7; color: var(--text);
   border-radius: 3mm; padding: 2.6mm; font-size: 7.8pt; line-height: 1.35;
 }
-.cover-team b { display: block; color: #fff; font-size: 8.4pt; }
-.cover-team i { font-style: normal; color: #FFC79E; font-size: 7.8pt; }
+.cover-team b { display: block; color: var(--primary); font-size: 8.4pt; }
+.cover-team i { font-style: normal; color: var(--accent); font-size: 7.8pt; }
 .cover-meta {
-  display: flex; justify-content: space-between; font-size: 8.5pt; opacity: .85;
-  border-top: 1px solid rgba(255,255,255,.25); padding-top: 3mm;
+  display: flex; justify-content: space-between; font-size: 8.5pt; color: var(--muted);
+  border-top: 1px solid #C9D6F2; padding-top: 3mm;
 }
 
 /* ---------------- Tableaux ---------------- */
@@ -232,7 +233,7 @@ figcaption b { color: var(--primary); font-style: normal; }
 .bg-shop { background: linear-gradient(120deg, #0B7A70, #0D9488); }
 .bg-company { background: linear-gradient(120deg, #3730A3, #4F46E5); }
 .bg-courier { background: linear-gradient(120deg, #15803D, #16A34A); }
-.bg-admin { background: linear-gradient(120deg, #BE185D, #DB2777); }
+.bg-admin { background: linear-gradient(120deg, #6D28D9, #7C3AED); }
 
 /* ---------------- Couleurs / design system ---------------- */
 .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2.5mm; margin: 2mm 0 4mm; }
@@ -341,8 +342,42 @@ pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
 .sign-grid b { color: var(--ink); display: block; }
 .small { font-size: 8.4pt; color: var(--muted); }
 
-/* ---------------- v2 : fiches membres compactes ---------------- */
+/* ---------------- Fiches membres compactes ---------------- */
 .member-grid { display: grid; grid-template-columns: 62mm 1fr; gap: 6mm; align-items: start; }
 .member-grid table { margin-top: 0; }
 ol.steps { padding-left: 5mm; font-size: 9pt; }
 ol.steps li { margin-bottom: 1.4mm; }
+
+/* ---------------- Icônes Bootstrap ---------------- */
+svg.bi { width: 1em; height: 1em; fill: currentColor; vertical-align: -0.125em; }
+.tabbar div svg.bi { display: block; width: 3.6mm; height: 3.6mm; margin: 0 auto 0.6mm; }
+.must .card h4 { color: var(--primary); }
+.must .card h4 svg.bi { color: var(--accent); margin-right: 1mm; }
+.icon-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2.5mm; margin: 2mm 0 4mm; }
+.icon-strip div { border: 1px solid var(--line); border-radius: 2.5mm; padding: 2.5mm 1mm; text-align: center; font-size: 6.6pt; color: var(--muted); }
+.icon-strip svg.bi { display: block; margin: 0 auto 1.2mm; width: 6mm; height: 6mm; color: var(--primary); }
+.logo-card { background: linear-gradient(170deg, #FFFFFF, #EEF3FF); }
+
+/* ---------------- Arrière-plan et démo ---------------- */
+.screen.bgimg, .member .screen { background: url(assets/app-background.png) center / cover; }
+.splash { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4mm; padding-bottom: 10mm; }
+.splash-icon { width: 20mm; filter: drop-shadow(0 1.5mm 2mm rgba(30,58,138,.25)); }
+.splash-logo { width: 48mm; filter: drop-shadow(0 1mm 2mm rgba(30,58,138,.18)); }
+.splash-dots { display: flex; gap: 1.4mm; margin-top: 4mm; }
+.splash-dots i { width: 1.6mm; height: 1.6mm; border-radius: 50%; background: var(--accent); opacity: .4; }
+.splash-dots i:first-child { opacity: 1; }
+.ifield { margin: 0 4mm 2mm; background: rgba(255,255,255,.92); border: 1px solid #D5E0F7; border-radius: 2.5mm; padding: 1.8mm 2.4mm; display: flex; gap: 1.8mm; align-items: center; font-size: 6pt; color: var(--muted); }
+.ifield span { flex: 1; }
+.ifield svg.bi { color: var(--primary); width: 3mm; height: 3mm; }
+.btn-icon { display: flex; align-items: center; justify-content: center; gap: 1.4mm; margin: 0 4mm; }
+.round-btn { width: 7mm; height: 7mm; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; color: var(--primary); box-shadow: 0 .4mm 1.4mm rgba(15,23,42,.1); }
+.cat-row { display: flex; gap: 1.6mm; padding: 0 4mm 2.5mm; }
+.cat-row div { flex: 1; background: rgba(255,255,255,.9); border-radius: 2.4mm; padding: 1.6mm 0 1.2mm; text-align: center; font-size: 5.2pt; color: var(--muted); }
+.cat-row div svg.bi { display: block; margin: 0 auto .8mm; width: 3.6mm; height: 3.6mm; color: var(--primary); }
+.cat-row div.on { background: var(--accent); color: #fff; }
+.cat-row div.on svg.bi { color: #fff; }
+.m-card.glass { background: rgba(255,255,255,.93); }
+.m-card .meta span svg.bi { color: #F59E0B; }
+.m-card .price svg.bi { color: var(--muted); }
+.status-bar svg.bi { width: 2.6mm; height: 2.6mm; }
+.demo .phone { width: 54mm; height: 112mm; }

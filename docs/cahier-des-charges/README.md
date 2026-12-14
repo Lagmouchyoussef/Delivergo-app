@@ -7,14 +7,16 @@ Professional specification document for the DeliverGo mobile app (EMSI · 4IIR �
 | `DeliverGo-Cahier-des-Charges.pdf` | **Final document** (ready to print / submit) |
 | `cahier-des-charges.html` + `styles.css` | Source of the document |
 | `diagrams/*.puml` → `diagrams/*.svg` | Architecture and API connection diagrams (PlantUML sources + SVG) |
-| `assets/` | Logos used on the cover |
+| `assets/` | Transparent logos and the app background |
 
 ## Logos
 
 The official logos are in `assets/`:
 
 - `assets/emsi-logo.png` — EMSI logo
-- `assets/delivergo-logo.png` / `delivergo-logo.svg` — DeliverGo logo
+- `assets/delivergo-logo.png` / `delivergo-logo.svg` — DeliverGo logo (transparent)
+- `assets/delivergo-icon.png` / `delivergo-icon.svg` — app icon (transparent)
+- `assets/app-background.png` — app background (placeholder: replace it with the team's photo, same name, then rebuild)
 - `assets/delivergo-icon.svg` — DeliverGo app icon (also used in the PDF header)
 
 The document palette follows the logo: navy `#1E3A8A`, blue `#2563EB`, orange `#F97316`.

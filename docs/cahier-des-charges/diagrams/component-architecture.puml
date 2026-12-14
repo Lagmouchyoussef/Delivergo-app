@@ -1,0 +1,54 @@
+@startuml component-architecture
+!include _style.iuml
+skinparam componentStyle rectangle
+
+package "Application mobile — React Native (Expo) · JavaScript" as APP {
+  package "Couche Présentation" {
+    [Customer\nscreens] as CS
+    [Shop Owner\nscreens] as SS
+    [Company\nscreens] as DS
+    [Courier\nscreens] as KS
+  }
+  package "Couche partagée (src/)" {
+    [Design System\ntheme + components] as UI
+    [Navigation\nRootNavigator par rôle] as NAV
+    [Contexts\nAuth · Cart] as CTX
+    [Services\nauthService, orderService…] as SRV
+    [API Client\naxios + intercepteur JWT] as HTTP
+    [Firebase SDK\nAuth · Firestore listeners] as FSDK
+  }
+}
+
+cloud "Firebase (Google Cloud)" as FB {
+  [Firebase\nAuthentication] as AUTH
+  package "Cloud Functions — API REST unifiée /api/v1" as CF {
+    [Express app] as EX
+    [Middlewares\nverifyToken · requireRole · validate] as MW
+    [Routers\nauth · shops · products · orders\ncompanies · couriers · stats] as RT
+  }
+  database "Cloud Firestore" as DB
+  [Cloud Storage\n(images)] as ST
+  [Cloud Messaging\n(FCM / Expo Push)] as FCM
+}
+
+CS --> UI
+SS --> UI
+DS --> UI
+KS --> UI
+CS --> SRV
+SS --> SRV
+DS --> SRV
+KS --> SRV
+NAV --> CTX
+CTX --> FSDK
+SRV --> HTTP
+HTTP --> EX : HTTPS + Bearer idToken
+FSDK --> AUTH
+FSDK ..> DB : onSnapshot\n(lecture seule temps réel)
+EX --> MW
+MW --> RT
+MW --> AUTH : verifyIdToken
+RT --> DB : Admin SDK (lecture/écriture)
+RT --> ST
+RT --> FCM
+@enduml

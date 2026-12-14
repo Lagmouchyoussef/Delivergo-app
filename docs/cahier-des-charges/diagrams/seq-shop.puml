@@ -1,0 +1,27 @@
+@startuml seq-shop
+!include _style.iuml
+autonumber "<b>[0]"
+actor "Shop Owner" as S
+participant "IncomingOrdersScreen" as UI
+participant "orderService.js" as OS
+participant "REST API" as API
+database "Firestore" as DB
+participant "FCM" as N
+
+UI -> DB : onSnapshot(orders where shopId == myShop\n and status in [PENDING, ACCEPTED, PREPARING])
+DB --> UI : nouvelle commande PENDING
+UI -> S : badge + son de notification
+S -> UI : « Accepter »
+UI -> OS : updateStatus(orderId, "ACCEPTED")
+OS -> API : PATCH /orders/{id}/status { status: "ACCEPTED" }
+API -> API : vérifier rôle + transition autorisée
+API -> DB : update status + statusHistory
+API -> N : notifier Customer
+API --> OS : 200
+S -> UI : « En préparation » puis « Prête »
+UI -> OS : updateStatus(orderId, "READY")
+OS -> API : PATCH /orders/{id}/status { status: "READY" }
+API -> DB : update + companyId = shop.partnerCompanyId
+API -> N : notifier Delivery Company
+API --> OS : 200
+@enduml

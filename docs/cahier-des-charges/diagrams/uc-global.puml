@@ -1,0 +1,49 @@
+@startuml uc-global
+!include _style.iuml
+left to right direction
+actor "Customer" as C
+actor "Shop Owner" as S
+actor "Delivery Company" as D
+actor "Courier" as K
+actor "Utilisateur\nauthentifié" as U
+U <|-- C
+U <|-- S
+U <|-- D
+U <|-- K
+actor "Firebase\n(Auth · Firestore · FCM)" as F <<system>>
+
+rectangle "DeliverGo — Application mobile" {
+  usecase "S'inscrire / Se connecter" as UC0
+  usecase "Gérer son profil" as UC00
+  usecase "Parcourir les boutiques\net produits" as UC1
+  usecase "Passer une commande" as UC2
+  usecase "Suivre la livraison\nen temps réel" as UC3
+  usecase "Gérer catalogue\n(produits)" as UC4
+  usecase "Traiter les commandes\nde la boutique" as UC5
+  usecase "Gérer la flotte\nde livreurs" as UC6
+  usecase "Affecter un livreur\nà une commande" as UC7
+  usecase "Effectuer une livraison" as UC8
+  usecase "Partager sa position GPS" as UC9
+  usecase "Consulter statistiques" as UC10
+  usecase "Recevoir notifications" as UC11
+}
+U --> UC0
+U --> UC00
+U --> UC11
+C --> UC1
+C --> UC2
+C --> UC3
+S --> UC4
+S --> UC5
+S --> UC10
+D --> UC6
+D --> UC7
+D --> UC10
+K --> UC8
+K --> UC9
+UC2 ..> UC0 : <<include>>
+UC8 ..> UC9 : <<include>>
+UC0 -- F
+UC11 -- F
+UC3 -- F
+@enduml

@@ -1,0 +1,47 @@
+@startmindmap mindmap-screens
+!include _style.iuml
+<style>
+mindmapDiagram {
+  node { BackgroundColor #F1F6FC; LineColor #0F4C81; FontName Inter; FontSize 12; RoundCorner 12 }
+  rootNode { BackgroundColor #0F4C81; FontColor #FFFFFF; FontStyle bold }
+  :depth(1) { BackgroundColor #FF7A1A; FontColor #FFFFFF; FontStyle bold }
+}
+</style>
+* DeliverGo App
+** Auth (commun)
+*** SplashScreen
+*** OnboardingScreen
+*** LoginScreen
+*** RegisterScreen (choix du rôle)
+*** ForgotPasswordScreen
+** Customer
+*** HomeScreen
+*** ShopDetailsScreen
+*** ProductDetailsScreen
+*** CartScreen
+*** CheckoutScreen
+*** OrderTrackingScreen
+*** OrdersHistoryScreen
+*** ProfileScreen
+left side
+** Shop Owner
+*** DashboardScreen
+*** IncomingOrdersScreen
+*** OrderDetailsScreen
+*** ProductsScreen
+*** ProductFormScreen
+*** ShopSettingsScreen
+** Delivery Company
+*** CompanyDashboardScreen
+*** DispatchScreen
+*** CouriersScreen
+*** CourierFormScreen
+*** FleetMapScreen
+*** PartnersScreen
+** Courier
+*** CourierHomeScreen (en ligne)
+*** DeliveryRequestScreen
+*** ActiveDeliveryScreen (carte)
+*** DeliveryHistoryScreen
+*** EarningsScreen
+@endmindmap

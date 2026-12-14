@@ -1,0 +1,23 @@
+@startuml state-order
+!include _style.iuml
+hide empty description
+[*] --> PENDING : Customer\nPOST /orders
+PENDING --> ACCEPTED : Shop Owner\naccepte
+PENDING --> REJECTED : Shop Owner\nrefuse
+PENDING --> CANCELLED : Customer\nannule
+ACCEPTED --> PREPARING : Shop Owner
+PREPARING --> READY : Shop Owner\n« Commande prête »
+READY --> ASSIGNED : Delivery Company\naffecte un livreur
+ASSIGNED --> READY : Courier refuse\n(retour au dispatch)
+ASSIGNED --> PICKED_UP : Courier\nrécupère le colis
+PICKED_UP --> IN_TRANSIT : Courier\ndémarre la course
+IN_TRANSIT --> DELIVERED : Courier\nconfirme + encaisse
+REJECTED --> [*]
+CANCELLED --> [*]
+DELIVERED --> [*]
+note right of IN_TRANSIT
+  Position GPS publiée
+  toutes les 10 s dans
+  courierLocations/{id}
+end note
+@enduml

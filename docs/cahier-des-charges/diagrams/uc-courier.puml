@@ -1,0 +1,29 @@
+@startuml uc-courier
+!include _style.iuml
+left to right direction
+actor "Courier" as K
+rectangle "Interface Courier — Hatime ENNAWAZI EL BAHRAOUI" {
+  usecase "Se connecter" as K0
+  usecase "Passer en ligne /\nhors ligne" as K1
+  usecase "Voir les livraisons\naffectées" as K2
+  usecase "Accepter / refuser\nune livraison" as K3
+  usecase "Naviguer vers la boutique\npuis le client" as K4
+  usecase "Confirmer la récupération\n(PICKED_UP)" as K5
+  usecase "Confirmer la livraison\n(DELIVERED)" as K6
+  usecase "Encaisser le montant\n(Cash on Delivery)" as K6b
+  usecase "Partager la position GPS\n(toutes les 10 s)" as K7
+  usecase "Appeler le client" as K8
+  usecase "Consulter gains\net historique" as K9
+}
+K --> K0
+K --> K1
+K --> K2
+K --> K3
+K --> K4
+K --> K5
+K --> K6
+K --> K9
+K1 ..> K7 : <<include>>
+K6 ..> K6b : <<include>>
+K8 .> K4 : <<extend>>
+@enduml

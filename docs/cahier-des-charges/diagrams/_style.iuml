@@ -1,0 +1,85 @@
+' DeliverGo — shared UML style (unified with the UI design system)
+skinparam defaultFontName "Inter"
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam backgroundColor transparent
+skinparam ArrowColor #0F4C81
+skinparam ArrowThickness 1.2
+skinparam ArrowFontColor #334155
+skinparam ArrowFontSize 11
+skinparam actorBorderColor #0F4C81
+skinparam actorBackgroundColor #FFF4EB
+skinparam actorFontStyle bold
+skinparam usecase {
+  BackgroundColor #F1F6FC
+  BorderColor #0F4C81
+  FontColor #0F172A
+}
+skinparam rectangle {
+  BorderColor #0F4C81
+  FontColor #0F4C81
+  FontStyle bold
+}
+skinparam package {
+  BorderColor #94A3B8
+  FontColor #0F4C81
+}
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #0F4C81
+  HeaderBackgroundColor #0F4C81
+  FontColor #FFFFFF
+  AttributeFontColor #0F172A
+  StereotypeFontColor #FFD7B5
+}
+skinparam stereotypeCBackgroundColor #FF7A1A
+skinparam sequence {
+  LifeLineBorderColor #94A3B8
+  LifeLineBackgroundColor #F1F6FC
+  ParticipantBackgroundColor #0F4C81
+  ParticipantBorderColor #0F4C81
+  ParticipantFontColor #FFFFFF
+  ActorBackgroundColor #FFF4EB
+  ActorBorderColor #FF7A1A
+  BoxBorderColor #CBD5E1
+  GroupBorderColor #FF7A1A
+  GroupBackgroundColor #FFF4EB
+  DividerBackgroundColor #F1F6FC
+}
+skinparam database {
+  BackgroundColor #FFF4EB
+  BorderColor #FF7A1A
+}
+skinparam note {
+  BackgroundColor #FFFBEB
+  BorderColor #F59E0B
+  FontColor #451A03
+}
+skinparam state {
+  BackgroundColor #F1F6FC
+  BorderColor #0F4C81
+  FontColor #0F172A
+  StartColor #0F4C81
+  EndColor #0F4C81
+}
+skinparam activity {
+  BackgroundColor #F1F6FC
+  BorderColor #0F4C81
+  DiamondBackgroundColor #FFF4EB
+  DiamondBorderColor #FF7A1A
+}
+skinparam partition {
+  BorderColor #94A3B8
+}
+skinparam swimlaneBorderColor #94A3B8
+skinparam swimlaneTitleFontColor #0F4C81
+skinparam swimlaneTitleFontStyle bold
+skinparam component {
+  BackgroundColor #F1F6FC
+  BorderColor #0F4C81
+}
+skinparam node {
+  BackgroundColor #FFFFFF
+  BorderColor #0F4C81
+}

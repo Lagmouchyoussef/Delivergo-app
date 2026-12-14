@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" width="360" height="96">
+  <g transform="translate(6,6)">
+    <rect width="84" height="84" rx="22" fill="#0F4C81"/>
+    <path d="M42 16c-12.2 0-22 9.6-22 21.6C20 53.4 42 70 42 70s22-16.6 22-32.4C64 25.6 54.2 16 42 16z" fill="#FF7A1A"/>
+    <circle cx="42" cy="37" r="8.5" fill="#fff"/>
+    <rect x="6" y="56" width="16" height="4" rx="2" fill="#7FB2E5"/>
+    <rect x="2" y="64" width="20" height="4" rx="2" fill="#7FB2E5"/>
+  </g>
+  <text x="104" y="60" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="800" fill="#0F4C81" letter-spacing="-1">Deliver<tspan fill="#FF7A1A">Go</tspan></text>
+  <text x="106" y="84" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#64748B" letter-spacing="2.2">SHOP · DISPATCH · DELIVER</text>
+</svg>

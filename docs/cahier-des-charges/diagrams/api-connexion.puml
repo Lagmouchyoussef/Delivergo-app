@@ -1,0 +1,27 @@
+@startuml api-connexion
+!include _style.iuml
+skinparam sequenceMessageAlign left
+autonumber "<b>[0]"
+actor "Customer\n(Youssef)" as C
+actor "Shop Owner\n(Safwan)" as S
+participant "Backend partagé\nAPI REST /api/v1" as API
+database "Firestore\n(base unique)" as DB
+actor "Delivery Company\n(Ali)" as D
+actor "Courier\n(Hatim)" as K
+actor "Admin\n(Amine)" as A
+
+A -> API : PATCH /admin/shops/:id/approval
+API -> DB : shops.isApproved = true
+C -> API : GET /shops  ·  POST /orders
+API -> DB : orders.status = PENDING
+DB --> S : nouvelle commande (temps réel)
+S -> API : PATCH /orders/:id/status (ACCEPTED → READY)
+DB --> D : commande READY (temps réel)
+D -> API : PATCH /orders/:id/assign { courierId }
+DB --> K : livraison ASSIGNED (temps réel)
+K -> API : PATCH /orders/:id/status (PICKED_UP → IN_TRANSIT)
+K -> API : PUT /couriers/me/location
+DB --> C : statut + position du livreur
+K -> API : PATCH /orders/:id/status (DELIVERED)
+DB --> A : statistiques mises à jour
+@enduml

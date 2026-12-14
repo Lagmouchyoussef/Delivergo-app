@@ -1,0 +1,33 @@
+@startuml seq-customer
+!include _style.iuml
+autonumber "<b>[0]"
+actor "Customer" as C
+participant "CartScreen /\nCheckoutScreen" as UI
+participant "CartContext" as CC
+participant "orderService.js" as S
+participant "REST API" as API
+database "Firestore" as DB
+participant "FCM" as N
+
+C -> UI : « Valider la commande »
+UI -> CC : getItems(), getTotal()
+UI -> S : createOrder(payload)
+S -> API : POST /orders\n{ shopId, items[], deliveryAddress }
+API -> DB : lire products (prix + stock)
+alt stock insuffisant
+  API --> S : 409 OUT_OF_STOCK
+  S --> UI : afficher erreur
+else OK
+  API -> DB : transaction : créer orders/{id}\nstatus = PENDING, décrémenter stock
+  API -> N : notifier Shop Owner
+  API --> S : 201 { data: order }
+  S --> UI : order
+  UI -> CC : clearCart()
+  UI -> UI : navigate("OrderTracking", { orderId })
+end
+== Suivi temps réel ==
+UI -> DB : onSnapshot(orders/{id})
+DB --> UI : status mis à jour (ACCEPTED, READY, ...)
+UI -> DB : onSnapshot(courierLocations/{courierId})
+DB --> UI : { lat, lng } → MapView marker
+@enduml

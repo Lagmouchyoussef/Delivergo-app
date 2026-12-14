@@ -1,0 +1,33 @@
+@startuml uc-customer
+!include _style.iuml
+left to right direction
+actor "Customer" as C
+rectangle "Interface Customer — Youssef LAGMOUCH" {
+  usecase "Créer un compte /\nSe connecter" as A1
+  usecase "Rechercher une boutique\nou un produit" as A2
+  usecase "Filtrer par catégorie" as A2b
+  usecase "Consulter le détail\nd'un produit" as A3
+  usecase "Gérer le panier" as A4
+  usecase "Valider la commande\n(checkout)" as A5
+  usecase "Choisir l'adresse\nde livraison" as A5a
+  usecase "Payer à la livraison\n(Cash on Delivery)" as A5b
+  usecase "Suivre la commande\nsur la carte" as A6
+  usecase "Consulter l'historique\ndes commandes" as A7
+  usecase "Annuler une commande\n(si PENDING)" as A8
+  usecase "Noter la boutique\net le livreur" as A9
+  usecase "Gérer ses adresses\net son profil" as A10
+}
+C --> A1
+C --> A2
+C --> A3
+C --> A4
+C --> A5
+C --> A6
+C --> A7
+C --> A9
+C --> A10
+A2b .> A2 : <<extend>>
+A5 ..> A5a : <<include>>
+A5 ..> A5b : <<include>>
+A8 .> A7 : <<extend>>
+@enduml

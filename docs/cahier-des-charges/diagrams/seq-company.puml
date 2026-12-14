@@ -1,0 +1,23 @@
+@startuml seq-company
+!include _style.iuml
+autonumber "<b>[0]"
+actor "Dispatcher" as D
+participant "DispatchScreen" as UI
+participant "deliveryService.js" as DS
+participant "REST API" as API
+database "Firestore" as DB
+participant "FCM" as N
+
+UI -> API : GET /orders?status=READY
+API -> DB : query orders
+API --> UI : liste des commandes prêtes
+UI -> API : GET /companies/me/couriers?online=true
+API --> UI : livreurs disponibles (+ distance)
+D -> UI : sélectionne commande + livreur
+UI -> DS : assignCourier(orderId, courierId)
+DS -> API : PATCH /orders/{id}/assign { courierId }
+API -> DB : transaction :\norder.status = ASSIGNED\ncourier.currentOrderId = orderId
+API -> N : notifier Courier + Customer
+API --> DS : 200 { data: order }
+DS --> UI : rafraîchir la liste
+@enduml

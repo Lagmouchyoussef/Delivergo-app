@@ -37,7 +37,7 @@ const HEADER = `
               padding:0 16mm;display:flex;justify-content:space-between;align-items:center;">
     <span style="display:flex;align-items:center;gap:5px;">
       <img src="${ICON}" style="height:12px;width:12px;">
-      <b style="color:#1E3A8A">Deliver<span style="color:#F97316">Go</span></b>&nbsp;— Cahier des charges · v2.0
+      <b style="color:#1E3A8A">Deliver<span style="color:#F97316">Go</span></b>&nbsp;— Cahier des charges · V1 (document de travail)
     </span>
     <span>EMSI · 4IIR · Développement Mobile</span>
   </div>`;

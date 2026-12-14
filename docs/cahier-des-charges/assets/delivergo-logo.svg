@@ -1,11 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" width="360" height="96">
-  <g transform="translate(6,6)">
-    <rect width="84" height="84" rx="22" fill="#0F4C81"/>
-    <path d="M42 16c-12.2 0-22 9.6-22 21.6C20 53.4 42 70 42 70s22-16.6 22-32.4C64 25.6 54.2 16 42 16z" fill="#FF7A1A"/>
-    <circle cx="42" cy="37" r="8.5" fill="#fff"/>
-    <rect x="6" y="56" width="16" height="4" rx="2" fill="#7FB2E5"/>
-    <rect x="2" y="64" width="20" height="4" rx="2" fill="#7FB2E5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 300" width="980" height="300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#1E3A8A"/></linearGradient>
+    <linearGradient id="or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FB923C"/><stop offset="1" stop-color="#F97316"/></linearGradient>
+  </defs>
+  <g transform="translate(20,20) scale(0.5469)">
+    <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+    <g stroke="#FB923C" stroke-width="14" stroke-linecap="round">
+      <line x1="52" y1="196" x2="112" y2="196"/><line x1="40" y1="238" x2="108" y2="238" opacity="0.75"/><line x1="60" y1="280" x2="114" y2="280" opacity="0.55"/>
+    </g>
+    <ellipse cx="256" cy="448" rx="64" ry="11" fill="#0B1B4D" opacity="0.35"/>
+    <path d="M256 92 C181 92 128 150 128 222 C128 300 212 366 256 424 C300 366 384 300 384 222 C384 150 331 92 256 92 Z" fill="#fff"/>
+    <circle cx="256" cy="222" r="68" fill="url(#or)"/>
+    <g fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M226 222 H284"/><path d="M262 196 L288 222 L262 248"/></g>
   </g>
-  <text x="104" y="60" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="800" fill="#0F4C81" letter-spacing="-1">Deliver<tspan fill="#FF7A1A">Go</tspan></text>
-  <text x="106" y="84" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="500" fill="#64748B" letter-spacing="2.2">SHOP · DISPATCH · DELIVER</text>
+  <text x="330" y="172" font-family="Poppins, Montserrat, 'Segoe UI', Arial, Helvetica, sans-serif" font-size="112" font-weight="800" letter-spacing="-2"><tspan fill="#1E3A8A">Deliver</tspan><tspan fill="#F97316">Go</tspan></text>
+  <text x="336" y="224" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="28" font-weight="600" letter-spacing="6" fill="#64748B">E-COMMERCE DELIVERY</text>
 </svg>

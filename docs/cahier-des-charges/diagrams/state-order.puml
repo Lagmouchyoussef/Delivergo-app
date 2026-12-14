@@ -6,6 +6,7 @@ PENDING --> ACCEPTED : Shop Owner\naccepte
 PENDING --> REJECTED : Shop Owner\nrefuse
 PENDING --> CANCELLED : Customer\nannule
 ACCEPTED --> PREPARING : Shop Owner
+PREPARING --> CANCELLED : Admin\n(litige)
 PREPARING --> READY : Shop Owner\n« Commande prête »
 READY --> ASSIGNED : Delivery Company\naffecte un livreur
 ASSIGNED --> READY : Courier refuse\n(retour au dispatch)

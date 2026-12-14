@@ -29,6 +29,8 @@ repeat while (Livreur refuse ?) is (oui) not (non)
 :IN_TRANSIT\n(GPS partagé);
 :Remettre le colis\n+ encaisser;
 :DELIVERED;
+|#FDF2F8|Admin|
+:Statistiques et\nsupervision mises à jour;
 |Customer|
 :Noter boutique\net livreur;
 stop

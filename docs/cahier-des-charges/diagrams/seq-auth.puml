@@ -28,5 +28,7 @@ else role == COMPANY_ADMIN
   RN -> RN : CompanyTabs
 else role == COURIER
   RN -> RN : CourierTabs
+else role == ADMIN
+  RN -> RN : AdminTabs
 end
 @enduml

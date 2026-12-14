@@ -30,18 +30,23 @@ function renderDiagrams() {
   console.log(`${files.length} diagrammes générés.`);
 }
 
+const ICON = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(ROOT, 'assets', 'delivergo-icon.svg')).toString('base64');
+
 const HEADER = `
   <div style="width:100%;font-family:Inter,Arial,sans-serif;font-size:7.5pt;color:#64748B;
               padding:0 16mm;display:flex;justify-content:space-between;align-items:center;">
-    <span><b style="color:#0F4C81">Deliver<span style="color:#FF7A1A">Go</span></b> — Cahier des charges · v1.0</span>
+    <span style="display:flex;align-items:center;gap:5px;">
+      <img src="${ICON}" style="height:12px;width:12px;">
+      <b style="color:#1E3A8A">Deliver<span style="color:#F97316">Go</span></b>&nbsp;— Cahier des charges · v1.1
+    </span>
     <span>EMSI · 4IIR · Développement Mobile</span>
   </div>`;
 
 const FOOTER = `
   <div style="width:100%;font-family:Inter,Arial,sans-serif;font-size:7.5pt;color:#64748B;
               padding:0 16mm;display:flex;justify-content:space-between;align-items:center;">
-    <span>Y. Lagmouch · S. Mansrite · A. Idrissi Mamer · H. Ennawazi El Bahraoui</span>
-    <span style="background:#0F4C81;color:#fff;border-radius:3px;padding:1px 6px;">
+    <span>Équipe DeliverGo (5 membres) · Encadrante : Pr. Fatima Zahra Fagroud</span>
+    <span style="background:#1E3A8A;color:#fff;border-radius:3px;padding:1px 6px;">
       <span class="pageNumber"></span> / <span class="totalPages"></span>
     </span>
   </div>`;
@@ -78,7 +83,7 @@ async function renderPdf() {
     pages.forEach((p) => merged.addPage(p));
   }
   merged.setTitle('DeliverGo — Cahier des charges');
-  merged.setAuthor('Youssef Lagmouch, Safwan Mansrite, Ali Idrissi Mamer, Hatime Ennawazi El Bahraoui');
+  merged.setAuthor('Youssef Lagmouch, Safwan Mansrit, Ali Idrissi Mamar, Hatim Ennawazi, Amine El Bahraoui');
   merged.setSubject('Cahier des charges — Application mobile DeliverGo (EMSI 4IIR)');
   fs.writeFileSync(OUTPUT, await merged.save());
   console.log(`PDF généré : ${OUTPUT} (${merged.getPageCount()} pages)`);

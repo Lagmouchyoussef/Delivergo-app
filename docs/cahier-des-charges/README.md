@@ -1,6 +1,6 @@
 # DeliverGo — Cahier des charges
 
-Professional specification document for the DeliverGo mobile app (EMSI · 4IIR · G9/G92 · Développement Mobile).
+Professional specification document for the DeliverGo mobile app (EMSI · 4IIR · G9/G92 · Développement Mobile, supervised by Pr. Fatima Zahra Fagroud).
 
 | File | Content |
 |------|---------|
@@ -11,13 +11,13 @@ Professional specification document for the DeliverGo mobile app (EMSI · 4IIR �
 
 ## Logos
 
-Drop the official logos in `assets/` with these exact names, then rebuild:
+The official logos are in `assets/`:
 
-- `assets/emsi-logo.png` — EMSI logo (a text badge is used while it is missing)
-- `assets/delivergo-logo.png` — DeliverGo logo (the placeholder `delivergo-logo.svg` is used while it is missing)
+- `assets/emsi-logo.png` — EMSI logo
+- `assets/delivergo-logo.png` / `delivergo-logo.svg` — DeliverGo logo
+- `assets/delivergo-icon.svg` — DeliverGo app icon (also used in the PDF header)
 
-If the DeliverGo logo colours differ from `#0F4C81` / `#FF7A1A`, update `--primary` / `--accent` in `styles.css`
-and `_style.iuml` so the document stays consistent with the brand.
+The document palette follows the logo: navy `#1E3A8A`, blue `#2563EB`, orange `#F97316`.
 
 ## Rebuild the PDF
 

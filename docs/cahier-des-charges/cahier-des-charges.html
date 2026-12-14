@@ -5,7 +5,6 @@
 <title>DeliverGo — Cahier des charges</title>
 <link rel="stylesheet" href="styles.css">
 <script>
-  // Logos : utilise assets/*.png s'ils existent, sinon un repli propre.
   function emsiFallback(img) {
     var box = document.createElement('div');
     box.className = 'emsi-fallback';
@@ -20,14 +19,10 @@
 </head>
 <body>
 
-<!-- =====================================================================
-     COUVERTURE
-     ===================================================================== -->
+<!-- ============================ COUVERTURE ============================ -->
 <section class="cover">
   <div class="cover-top">
-    <div class="logo-box">
-      <img src="assets/emsi-logo.png" onerror="emsiFallback(this)" alt="EMSI">
-    </div>
+    <div class="logo-box"><img src="assets/emsi-logo.png" onerror="emsiFallback(this)" alt="EMSI"></div>
     <div class="cover-school">
       École Marocaine des Sciences de l'Ingénieur<br>
       Filière Ingénierie Informatique & Réseaux — <b>4IIR</b><br>
@@ -38,331 +33,173 @@
   <div class="cover-mid">
     <span class="cover-kicker">Cahier des charges · Développement Mobile</span>
     <h1>Deliver<span>Go</span></h1>
-    <p class="tagline">Application mobile de commerce et de livraison multi-acteurs — Customer, Shop Owner, Delivery Company, Courier et Admin — réunis dans une seule expérience UI/UX unifiée.</p>
+    <p class="tagline">Application mobile de commande et de livraison : cinq interfaces, une seule expérience UI/UX, un backend partagé.</p>
     <div class="product-logo"><img src="assets/delivergo-logo.png" data-fallback-src="assets/delivergo-logo.svg" onerror="srcFallback(this)" alt="DeliverGo"></div>
     <div class="cover-chips">
-      <span>React Native · Expo</span><span>JavaScript (ES2022)</span><span>Firebase Auth · Firestore · Storage</span>
-      <span>API REST unifiée /api/v1</span><span>UML 2.5</span><span>Git Flow · GitHub</span>
+      <span>React Native · Expo</span><span>JavaScript</span><span>Firebase</span><span>API REST partagée</span><span>GitHub</span>
     </div>
   </div>
 
   <div class="cover-bottom">
     <div class="cover-team">
-      <div><b>Youssef LAGMOUCH</b><i>Chef de projet · Tech Lead</i><br>Interface Customer</div>
-      <div><b>Safwan MANSRIT</b><i>Lead UI/UX · Design System</i><br>Interface Shop Owner</div>
-      <div><b>Ali IDRISSI MAMAR</b><i>Lead Backend · API Firebase</i><br>Interface Delivery Company</div>
-      <div><b>Hatim ENNAWAZI</b><i>Lead Géolocalisation · Cartes</i><br>Interface Courier</div>
-      <div><b>Amine EL BAHRAOUI</b><i>Lead QA · Release</i><br>Interface Admin</div>
+      <div><b>Youssef LAGMOUCH</b><i>Chef de projet</i><br>Interface Customer</div>
+      <div><b>Safwan MANSRIT</b><i>Lead UI/UX</i><br>Interface Shop Owner</div>
+      <div><b>Ali IDRISSI MAMAR</b><i>Lead Backend</i><br>Interface Delivery Company</div>
+      <div><b>Hatim ENNAWAZI</b><i>Lead Cartes · GPS</i><br>Interface Courier</div>
+      <div><b>Amine EL BAHRAOUI</b><i>Lead Qualité</i><br>Interface Admin</div>
     </div>
     <div class="cover-meta">
       <span>Encadrante : <b>Pr. Fatima Zahra FAGROUD</b></span>
-      <span>Version 1.1 · 14 décembre 2026</span>
+      <span>Version 2.0 · 14 décembre 2026</span>
       <span>github.com/lagmouchyoussef/delivergo-app</span>
     </div>
   </div>
 </section>
 
-<!-- =====================================================================
-     FICHE DE CONTRÔLE + SOMMAIRE
-     ===================================================================== -->
-<h1 class="chapter">Fiche de contrôle du document</h1>
-
-<table>
-  <tr><th style="width:28%">Élément</th><th>Valeur</th></tr>
-  <tr><td><b>Projet</b></td><td>DeliverGo — application mobile de commande et de livraison</td></tr>
-  <tr><td><b>Type de document</b></td><td>Cahier des charges fonctionnel et technique (CdC)</td></tr>
-  <tr><td><b>Établissement</b></td><td>EMSI — 4<sup>e</sup> année Ingénierie Informatique & Réseaux (4IIR), groupe G9 / G92</td></tr>
-  <tr><td><b>Module</b></td><td>Développement Mobile (React Native) — encadré par Pr. Fatima Zahra FAGROUD</td></tr>
-  <tr><td><b>Dépôt Git</b></td><td><code>https://github.com/lagmouchyoussef/delivergo-app</code></td></tr>
-  <tr><td><b>Langue de l'application</b></td><td>Anglais (interface, code, noms de variables, commits). Ce document est rédigé en français.</td></tr>
-  <tr><td><b>Statut</b></td><td>Version 1.1 — soumis à validation de l'encadrante</td></tr>
-</table>
-
-<h3>Historique des versions</h3>
-<table>
-  <tr><th style="width:12%">Version</th><th style="width:18%">Date</th><th style="width:28%">Auteur</th><th>Modifications</th></tr>
-  <tr><td>0.1</td><td>10/12/2026</td><td>Y. Lagmouch</td><td>Expression du besoin, périmètre et acteurs</td></tr>
-  <tr><td>0.5</td><td>12/12/2026</td><td>Équipe</td><td>Répartition des rôles, modélisation UML, contrat d'API</td></tr>
-  <tr><td>1.0</td><td>14/12/2026</td><td>Équipe</td><td>Design System unifié, conventions de code, workflow Git, planning</td></tr>
-  <tr><td><b>1.1</b></td><td>14/12/2026</td><td>Équipe</td><td>Équipe de 5 membres, interface Admin, logos et palette officiels, encadrante</td></tr>
-</table>
-
-<h3>Diffusion</h3>
-<table>
-  <tr><th>Destinataire</th><th>Rôle</th><th class="c">Action</th></tr>
-  <tr><td>Pr. Fatima Zahra FAGROUD</td><td>Encadrante du module · Évaluatrice</td><td class="c">Validation</td></tr>
-  <tr><td>Youssef LAGMOUCH</td><td>Chef de projet · Tech Lead</td><td class="c">Rédaction · Suivi</td></tr>
-  <tr><td>Safwan MANSRIT · Ali IDRISSI MAMAR · Hatim ENNAWAZI · Amine EL BAHRAOUI</td><td>Membres de l'équipe</td><td class="c">Lecture · Application</td></tr>
-</table>
-
-<h2>Sommaire</h2>
+<!-- ============================ SOMMAIRE ============================ -->
+<h1 class="chapter">Sommaire</h1>
 <div class="toc">
 <ol>
-  <li><span><span class="n">01</span>Présentation du projet<span class="sub">Contexte · Problématique · Objectifs · Périmètre</span></span></li>
-  <li><span><span class="n">02</span>Organisation de l'équipe et rôles<span class="sub">Rôles · Matrice RACI · Rituels d'équipe</span></span></li>
-  <li><span><span class="n">03</span>Analyse des besoins<span class="sub">Acteurs · Besoins fonctionnels communs · Besoins non fonctionnels</span></span></li>
-  <li><span><span class="n">04</span>Modélisation UML globale<span class="sub">Cas d'utilisation · Classes · États · Activités · Authentification</span></span></li>
-  <li><span><span class="n">05</span>Fiches membres : besoins et interface de chacun<span class="sub">Customer · Shop Owner · Delivery Company · Courier · Admin</span></span></li>
-  <li><span><span class="n">06</span>Architecture technique<span class="sub">Stack · Composants · Déploiement · Arborescence du projet</span></span></li>
-  <li><span><span class="n">07</span>API unifiée REST /api/v1<span class="sub">Conventions · Endpoints · Format de réponse · Sécurité · Firestore</span></span></li>
-  <li><span><span class="n">08</span>Design System UI/UX unifié<span class="sub">Palette · Typographie · Composants · Règles d'ergonomie</span></span></li>
-  <li><span><span class="n">09</span>Qualité de code et conventions JavaScript<span class="sub">Niveau TP · Nommage · Exemples de référence</span></span></li>
-  <li><span><span class="n">10</span>Workflow Git et GitHub<span class="sub">Branches par membre · Commits · Pull Requests · Definition of Done</span></span></li>
-  <li><span><span class="n">11</span>Planning, livrables et recette<span class="sub">Gantt · Livrables · Scénario de recette · Risques</span></span></li>
-  <li><span><span class="n">12</span>Annexes<span class="sub">Glossaire · Sources des diagrammes · Validation</span></span></li>
+  <li><span><span class="n">01</span>Présentation de l'application<span class="sub">À quoi sert DeliverGo · Les cinq interfaces · Technologies</span></span></li>
+  <li><span><span class="n">02</span>Organisation de l'équipe<span class="sub">Qui fait quoi · Règles de travail · Préparer son PC</span></span></li>
+  <li><span><span class="n">03</span>Les tâches de chaque membre<span class="sub">Youssef · Safwan · Ali · Hatim · Amine</span></span></li>
+  <li><span><span class="n">04</span>Connexion des interfaces par l'API<span class="sub">Backend partagé · Parcours d'une commande · Liste des routes</span></span></li>
+  <li><span><span class="n">05</span>UI/UX unifiée et logos<span class="sub">Logos · Couleurs · Typographie · Composants communs</span></span></li>
+  <li><span><span class="n">06</span>Planning et livrables</span></li>
 </ol>
 </div>
 
-<!-- =====================================================================
-     01 — PRÉSENTATION
-     ===================================================================== -->
-<h1 class="chapter"><span class="num">01</span>Présentation du projet</h1>
-
-<h2>1.1 Contexte</h2>
-<p>Le commerce de proximité au Maroc (épiceries, boulangeries, pharmacies, boutiques de quartier) reste faiblement digitalisé. Les commerçants qui souhaitent livrer leurs clients s'appuient sur des appels téléphoniques et des messages WhatsApp, et les sociétés de livraison locales coordonnent leurs livreurs « à la main ». Aucun des acteurs ne dispose d'une vision partagée et en temps réel de l'état d'une commande.</p>
-<p><b>DeliverGo</b> est une application mobile qui connecte, dans un même écosystème, les quatre acteurs de la chaîne : le <b>client</b> qui commande, le <b>commerçant</b> qui prépare, la <b>société de livraison</b> qui organise la tournée, et le <b>livreur</b> qui achemine le colis. Un <b>administrateur</b> supervise la plateforme et garantit la qualité des boutiques et des sociétés inscrites.</p>
-
-<h2>1.2 Problématique</h2>
-<div class="callout accent"><span class="t">Question centrale</span>
-Comment permettre à cinq profils d'utilisateurs aux besoins très différents de collaborer autour d'une même commande, en temps réel, à travers une seule application mobile cohérente, maintenable et développée en parallèle par cinq développeurs ?</div>
-
-<h2>1.3 Objectifs</h2>
-<div class="grid-2">
-  <div class="card"><h4>Objectifs fonctionnels</h4>
-    <ul>
-      <li>Commander auprès d'une boutique locale en moins de 5 interactions.</li>
-      <li>Suivre la commande de bout en bout (statut + position du livreur sur la carte).</li>
-      <li>Outiller le commerçant (catalogue, commandes entrantes, statistiques).</li>
-      <li>Outiller la société de livraison (flotte, affectation, suivi).</li>
-      <li>Guider le livreur pas à pas jusqu'à la remise du colis.</li>
-      <li>Superviser la plateforme (validation des comptes, litiges, statistiques globales).</li>
-    </ul>
-  </div>
-  <div class="card"><h4>Objectifs pédagogiques et techniques</h4>
-    <ul>
-      <li>Appliquer les notions vues en TP : composants fonctionnels, <i>hooks</i>, React Navigation, Context API, <code>FlatList</code>, <code>StyleSheet</code>, AsyncStorage, appels HTTP.</li>
-      <li>Concevoir une <b>API unifiée</b> unique pour toutes les interfaces.</li>
-      <li>Travailler en équipe avec Git (une branche par membre, Pull Requests, revue de code).</li>
-      <li>Livrer une UI/UX homogène grâce à un Design System partagé.</li>
-    </ul>
-  </div>
+<div class="callout" style="margin-top:8mm"><span class="t">Fiche du document</span>
+<table style="margin:1mm 0 0">
+  <tr><td style="width:30%"><b>Projet</b></td><td>DeliverGo — application mobile de commande et de livraison</td></tr>
+  <tr><td><b>Module</b></td><td>Développement Mobile — Pr. Fatima Zahra FAGROUD</td></tr>
+  <tr><td><b>Équipe</b></td><td>Youssef LAGMOUCH · Safwan MANSRIT · Ali IDRISSI MAMAR · Hatim ENNAWAZI · Amine EL BAHRAOUI</td></tr>
+  <tr><td><b>Dépôt GitHub</b></td><td><code>https://github.com/lagmouchyoussef/delivergo-app</code></td></tr>
+  <tr><td><b>Langue de l'application</b></td><td>Anglais (écrans, code, commits). Ce document est en français.</td></tr>
+</table>
 </div>
 
-<h2>1.4 Concept : une application, cinq interfaces</h2>
-<p>DeliverGo est <b>une seule application Expo</b>. Après authentification, le rôle stocké dans le profil Firestore de l'utilisateur détermine quel navigateur est affiché. Chaque membre de l'équipe développe donc <b>son interface</b> dans son propre dossier (<code>src/features/&lt;role&gt;</code>), sur sa propre branche Git, en réutilisant les mêmes composants, le même thème et la même API.</p>
+<!-- ============================ 01 PRÉSENTATION ============================ -->
+<h1 class="chapter"><span class="num">01</span>Présentation de l'application</h1>
+
+<h2>1.1 À quoi sert DeliverGo ?</h2>
+<p><b>DeliverGo</b> est une application mobile qui permet de <b>commander des produits auprès des commerces de proximité</b> (boulangeries, épiceries, pharmacies…) et de <b>se les faire livrer</b>. Elle réunit dans une seule application toutes les personnes qui participent à une livraison : le client qui commande, le commerçant qui prépare, la société de livraison qui organise, le livreur qui livre, et l'administrateur qui surveille la plateforme.</p>
+<p>Chaque personne voit, <b>en temps réel</b>, où en est la commande : acceptée, en préparation, prête, en route, livrée. Le client peut même suivre son livreur sur la carte. Le paiement se fait en espèces à la livraison.</p>
+
+<h2>1.2 Une application, cinq interfaces</h2>
+<p>À la connexion, l'application lit le rôle de l'utilisateur et affiche <b>son interface</b>. Chaque interface est développée par un membre de l'équipe.</p>
 <div class="grid-5">
-  <div class="card"><div class="ico" style="background:var(--customer)">C</div><h4>Customer</h4><p class="small">Découvre les boutiques, commande, suit sa livraison et note le service.</p></div>
-  <div class="card"><div class="ico" style="background:var(--shop)">S</div><h4>Shop Owner</h4><p class="small">Gère son catalogue, accepte et prépare les commandes.</p></div>
-  <div class="card"><div class="ico" style="background:var(--company)">D</div><h4>Delivery Company</h4><p class="small">Gère sa flotte de livreurs et affecte les commandes prêtes.</p></div>
-  <div class="card"><div class="ico" style="background:var(--courier)">K</div><h4>Courier</h4><p class="small">Reçoit ses courses, partage sa position et confirme la livraison.</p></div>
-  <div class="card"><div class="ico" style="background:var(--admin)">A</div><h4>Admin</h4><p class="small">Valide boutiques et sociétés, gère les comptes et supervise les commandes.</p></div>
+  <div class="card"><div class="ico" style="background:var(--customer)">C</div><h4>Customer</h4><p class="small">Parcourt les boutiques, commande, suit sa livraison sur la carte et note le service.</p><p class="small"><b>Youssef</b></p></div>
+  <div class="card"><div class="ico" style="background:var(--shop)">S</div><h4>Shop Owner</h4><p class="small">Gère sa boutique et ses produits, accepte et prépare les commandes.</p><p class="small"><b>Safwan</b></p></div>
+  <div class="card"><div class="ico" style="background:var(--company)">D</div><h4>Delivery Company</h4><p class="small">Gère ses livreurs et affecte chaque commande prête à un livreur.</p><p class="small"><b>Ali</b></p></div>
+  <div class="card"><div class="ico" style="background:var(--courier)">K</div><h4>Courier</h4><p class="small">Reçoit ses courses, partage sa position GPS et confirme la livraison.</p><p class="small"><b>Hatim</b></p></div>
+  <div class="card"><div class="ico" style="background:var(--admin)">A</div><h4>Admin</h4><p class="small">Valide les boutiques et sociétés, gère les comptes et suit les statistiques.</p><p class="small"><b>Amine</b></p></div>
 </div>
 
-<h2>1.5 Périmètre</h2>
+<h2>1.3 Technologies</h2>
+<table>
+  <tr><th style="width:26%">Partie</th><th style="width:34%">Technologie</th><th>Rôle</th></tr>
+  <tr><td><b>Application mobile</b></td><td>React Native + Expo, <b>JavaScript</b></td><td>Les écrans des 5 interfaces (pas de TypeScript), même niveau que les TP du module.</td></tr>
+  <tr><td><b>Backend</b></td><td>Firebase Cloud Functions + Express + Firebase Auth</td><td><b>Une seule API REST partagée</b> (<code>/api/v1</code>) qui relie toutes les interfaces ; comptes et rôles des utilisateurs.</td></tr>
+  <tr><td><b>Base de données</b></td><td>Cloud Firestore</td><td><b>Une seule base</b> pour toute l'équipe, avec mises à jour en temps réel.</td></tr>
+</table>
+
+<!-- ============================ 02 ORGANISATION ============================ -->
+<h1 class="chapter"><span class="num">02</span>Organisation de l'équipe</h1>
+
+<h2>2.1 Qui fait quoi</h2>
+<p>Chaque membre construit <b>son interface de A à Z</b> sur son PC : le <b>frontend</b> (ses écrans React Native), son <b>backend</b> (ses routes dans l'API partagée) et ses <b>données</b> (ses collections dans la base Firestore commune). En plus, chacun porte une petite responsabilité utile à toute l'équipe.</p>
+<table>
+  <tr><th style="width:22%">Membre</th><th style="width:17%">Interface</th><th style="width:26%">Sa branche GitHub</th><th>Responsabilité commune</th></tr>
+  <tr><td><b>Youssef LAGMOUCH</b></td><td>Customer</td><td><code>feature/customer-interface</code></td><td>Chef de projet : crée le projet de départ, la connexion et la navigation par rôle, valide les fusions.</td></tr>
+  <tr><td><b>Safwan MANSRIT</b></td><td>Shop Owner</td><td><code>feature/shop-owner-interface</code></td><td>Lead UI/UX : maquettes Figma des 5 interfaces, couleurs et composants communs.</td></tr>
+  <tr><td><b>Ali IDRISSI MAMAR</b></td><td>Delivery Company</td><td><code>feature/delivery-company-interface</code></td><td>Lead Backend : socle de l'API partagée et gestion commune des commandes.</td></tr>
+  <tr><td><b>Hatim ENNAWAZI</b></td><td>Courier</td><td><code>feature/courier-interface</code></td><td>Lead Cartes · GPS : carte et suivi de position réutilisés par les autres.</td></tr>
+  <tr><td><b>Amine EL BAHRAOUI</b></td><td>Admin</td><td><code>feature/admin-interface</code></td><td>Lead Qualité : règles de code, données de test, tests finaux, fichier APK.</td></tr>
+</table>
+
+<h2>2.2 Règles de travail</h2>
 <div class="grid-2">
-  <div class="callout ok"><span class="t">Inclus (v1.0)</span>
-    <ul>
-      <li>Authentification e-mail / mot de passe et choix du rôle à l'inscription</li>
-      <li>Cinq interfaces complètes (Customer, Shop Owner, Delivery Company, Courier, Admin)</li>
-      <li>Paiement <b>à la livraison</b> (Cash on Delivery)</li>
-      <li>Suivi temps réel du statut et de la position GPS du livreur</li>
-      <li>Notifications push (Expo Notifications)</li>
-      <li>Application Android (APK) et iOS (Expo Go)</li>
+  <div class="card"><h4>Chacun son code</h4>
+    <ul class="small">
+      <li>Chaque membre travaille <b>uniquement sur sa branche</b> et dans <b>ses dossiers</b>.</li>
+      <li>On ne modifie jamais le code d'un autre membre : on lui demande, ou on ouvre une Pull Request qu'il valide.</li>
+      <li>Un fichier <code>CODEOWNERS</code> désigne le propriétaire de chaque dossier : GitHub exige son accord avant toute fusion qui touche à son code.</li>
     </ul>
   </div>
-  <div class="callout warn"><span class="t">Exclu (évolutions futures)</span>
-    <ul>
-      <li>Paiement en ligne par carte bancaire</li>
-      <li>Back-office <b>web</b> (l'administration se fait dans l'interface mobile Admin)</li>
-      <li>Chat intégré client ↔ livreur (remplacé par un appel téléphonique)</li>
-      <li>Optimisation automatique des tournées</li>
-      <li>Multilingue (seul l'anglais est livré)</li>
+  <div class="card"><h4>Un seul projet commun</h4>
+    <ul class="small">
+      <li>Un seul dépôt, un seul backend, une seule base Firestore.</li>
+      <li>Le travail terminé est fusionné dans <code>develop</code> par <b>Pull Request</b> ; <code>main</code> ne reçoit que les versions finales.</li>
+      <li>Chaque matin : <code>git pull</code> de <code>develop</code> pour récupérer le travail des autres.</li>
     </ul>
   </div>
 </div>
 
-<!-- =====================================================================
-     02 — ÉQUIPE
-     ===================================================================== -->
-<h1 class="chapter"><span class="num">02</span>Organisation de l'équipe et rôles</h1>
+<pre><span class="file">Organisation du projet — chacun travaille dans ses dossiers</span><code class="language-plaintext">delivergo-app/
+├── src/
+│   ├── theme/  components/          → communs (Safwan)
+│   ├── navigation/  context/        → communs (Youssef)
+│   └── features/
+│       ├── customer/                → frontend de Youssef
+│       ├── shopOwner/               → frontend de Safwan
+│       ├── company/                 → frontend d'Ali
+│       ├── courier/                 → frontend de Hatim
+│       └── admin/                   → frontend d'Amine
+└── functions/src/                   → BACKEND PARTAGÉ (API /api/v1)
+    ├── app.js  middlewares/  orders.js  → socle commun (Ali)
+    └── routes/
+        ├── customer.js              → backend de Youssef
+        ├── shops.js                 → backend de Safwan
+        ├── companies.js             → backend d'Ali
+        ├── couriers.js              → backend de Hatim
+        └── admin.js                 → backend d'Amine</code></pre>
 
-<p>L'équipe compte <b>cinq membres</b> et l'application <b>cinq interfaces</b> : chaque membre a <b>deux casquettes</b> : il est <b>propriétaire d'une interface</b> (il la conçoit, la développe et la teste sur son PC), et il porte une <b>responsabilité transverse</b> qui bénéficie à toute l'équipe. Ce découpage permet de travailler en parallèle sans se bloquer, tout en garantissant la cohérence de l'ensemble.</p>
-
-<table>
-  <tr><th style="width:24%">Membre</th><th style="width:22%">Rôle transverse</th><th style="width:18%">Interface</th><th>Périmètre de responsabilité transverse</th></tr>
-  <tr><td><b>Youssef LAGMOUCH</b></td><td>Chef de projet · Tech Lead</td><td><span class="tag" style="background:#FFF4EB;color:#C2410C">Customer</span></td><td>Planning et suivi, propriétaire du dépôt GitHub, initialisation du projet Expo, <b>Auth + navigation par rôle</b>, <code>CartContext</code>, revue et fusion des Pull Requests vers <code>develop</code>.</td></tr>
-  <tr><td><b>Safwan MANSRIT</b></td><td>Lead UI/UX Designer</td><td><span class="tag" style="background:#F0FDFA;color:#0F766E">Shop Owner</span></td><td>Maquettes Figma de <b>toutes</b> les interfaces, Design System (<code>src/theme</code>, <code>src/components</code>), icônes, cohérence visuelle, revue UI de chaque Pull Request.</td></tr>
-  <tr><td><b>Ali IDRISSI MAMAR</b></td><td>Lead Backend · API</td><td><span class="tag" style="background:#EEF2FF;color:#4338CA">Delivery Company</span></td><td>Projet Firebase, modèle Firestore, <b>API REST unifiée</b> (Cloud Functions + Express), règles de sécurité, collection Postman, documentation des endpoints.</td></tr>
-  <tr><td><b>Hatim ENNAWAZI</b></td><td>Lead Géolocalisation · Cartes</td><td><span class="tag" style="background:#F0FDF4;color:#15803D">Courier</span></td><td>Cartes et GPS (<code>react-native-maps</code>, <code>expo-location</code>), composant <code>DeliveryMap</code> et hook <code>useLocationTracker</code> réutilisés par Customer et Delivery Company, notifications push.</td></tr>
-  <tr><td><b>Amine EL BAHRAOUI</b></td><td>Lead QA · Release</td><td><span class="tag" style="background:#FDF2F8;color:#BE185D">Admin</span></td><td>Configuration ESLint/Prettier, plan de tests et recette, collection de tests Postman, script de données de démo (<i>seed</i>), build APK (EAS), README et guide d'installation.</td></tr>
-</table>
-
-<h2>2.1 Matrice RACI</h2>
-<p class="small">R = Réalise · A = Approuve (responsable final) · C = Consulté · I = Informé</p>
-<table>
-  <tr><th>Livrable / activité</th><th class="c">Youssef</th><th class="c">Safwan</th><th class="c">Ali</th><th class="c">Hatim</th><th class="c">Amine</th></tr>
-  <tr><td>Cahier des charges</td><td class="raci A">A/R</td><td class="raci C">C</td><td class="raci C">C</td><td class="raci C">C</td><td class="raci C">C</td></tr>
-  <tr><td>Maquettes Figma & Design System</td><td class="raci C">C</td><td class="raci A">A/R</td><td class="raci I">I</td><td class="raci C">C</td><td class="raci C">C</td></tr>
-  <tr><td>Initialisation Expo, structure du projet</td><td class="raci A">A/R</td><td class="raci I">I</td><td class="raci C">C</td><td class="raci C">C</td><td class="raci C">C</td></tr>
-  <tr><td>Auth + RootNavigator par rôle</td><td class="raci A">A/R</td><td class="raci C">C</td><td class="raci C">C</td><td class="raci I">I</td><td class="raci I">I</td></tr>
-  <tr><td>Modèle Firestore + API REST + règles</td><td class="raci C">C</td><td class="raci I">I</td><td class="raci A">A/R</td><td class="raci C">C</td><td class="raci C">C</td></tr>
-  <tr><td>Interface Customer</td><td class="raci A">A/R</td><td class="raci C">C</td><td class="raci I">I</td><td class="raci I">I</td><td class="raci I">I</td></tr>
-  <tr><td>Interface Shop Owner</td><td class="raci I">I</td><td class="raci A">A/R</td><td class="raci C">C</td><td class="raci I">I</td><td class="raci I">I</td></tr>
-  <tr><td>Interface Delivery Company</td><td class="raci I">I</td><td class="raci C">C</td><td class="raci A">A/R</td><td class="raci I">I</td><td class="raci I">I</td></tr>
-  <tr><td>Interface Courier</td><td class="raci I">I</td><td class="raci C">C</td><td class="raci I">I</td><td class="raci A">A/R</td><td class="raci I">I</td></tr>
-  <tr><td>Interface Admin</td><td class="raci C">C</td><td class="raci C">C</td><td class="raci C">C</td><td class="raci I">I</td><td class="raci A">A/R</td></tr>
-  <tr><td>Cartes, GPS, suivi temps réel</td><td class="raci C">C</td><td class="raci I">I</td><td class="raci C">C</td><td class="raci A">A/R</td><td class="raci I">I</td></tr>
-  <tr><td>Revue de code et fusion vers <code>develop</code></td><td class="raci A">A</td><td class="raci R">R (UI)</td><td class="raci R">R (API)</td><td class="raci R">R (carte)</td><td class="raci R">R (QA)</td></tr>
-  <tr><td>Tests, recette, build APK, ESLint</td><td class="raci C">C</td><td class="raci C">C</td><td class="raci C">C</td><td class="raci C">C</td><td class="raci A">A/R</td></tr>
-  <tr><td>Soutenance et démo</td><td class="raci A">A/R</td><td class="raci R">R</td><td class="raci R">R</td><td class="raci R">R</td><td class="raci R">R</td></tr>
-</table>
-
-<h2>2.2 Rituels d'équipe</h2>
-<div class="grid-3">
-  <div class="card"><h4>Point hebdomadaire</h4><p class="small">Chaque lundi, 30 min : avancement, blocages, objectifs de la semaine. Animé par le chef de projet.</p></div>
-  <div class="card"><h4>Revue de sprint</h4><p class="small">À la fin de chaque sprint : démo croisée des interfaces sur téléphone, validation du Lead UI/UX.</p></div>
-  <div class="card"><h4>Tableau GitHub Projects</h4><p class="small">Une <i>issue</i> par écran ou endpoint. Colonnes : To do · In progress · In review · Done.</p></div>
+<h2>2.3 Préparer son PC (tous les membres)</h2>
+<div class="grid-2">
+  <div>
+    <h4>Logiciels à installer</h4>
+    <ul class="small">
+      <li><b>Node.js</b> (version LTS) et <b>Git</b></li>
+      <li><b>Visual Studio Code</b></li>
+      <li><b>Java</b> (nécessaire à l'émulateur Firebase)</li>
+      <li><b>Firebase CLI</b> : <code>npm install -g firebase-tools</code></li>
+      <li><b>Expo Go</b> sur son téléphone (Android ou iPhone)</li>
+      <li><b>Postman</b> pour tester ses routes API</li>
+    </ul>
+    <p class="small">L'émulateur Firebase fait tourner <b>tout le backend et la base sur son propre PC</b> : chacun peut tester sans casser les données des autres.</p>
+  </div>
+  <div>
+<pre><span class="file">Terminal — une seule fois</span><code class="language-bash">git clone https://github.com/lagmouchyoussef/delivergo-app.git
+cd delivergo-app
+git checkout develop
+git checkout -b feature/&lt;mon-interface&gt;
+npm install
+cd functions &amp;&amp; npm install &amp;&amp; cd ..
+cp .env.example .env</code></pre>
+<pre><span class="file">Terminal — chaque jour</span><code class="language-bash">git pull origin develop          # récupérer le travail des autres
+firebase emulators:start         # terminal 1 : backend + base
+npx expo start                   # terminal 2 : app → scanner le QR code
+git add . &amp;&amp; git commit -m "feat(...): ..."
+git push                         # puis Pull Request vers develop</code></pre>
+  </div>
 </div>
 
-<!-- =====================================================================
-     03 — BESOINS
-     ===================================================================== -->
-<h1 class="chapter"><span class="num">03</span>Analyse des besoins</h1>
+<!-- ============================ 03 TÂCHES ============================ -->
+<h1 class="chapter"><span class="num">03</span>Les tâches de chaque membre</h1>
+<p>Pour chaque membre : ce qu'il construit dans son interface, ses routes dans le backend partagé, ses données dans Firestore, et la liste de ses tâches sur son PC.</p>
 
-<h2>3.1 Acteurs du système</h2>
-<table>
-  <tr><th style="width:20%">Acteur</th><th style="width:16%">Rôle Firestore</th><th>Description</th></tr>
-  <tr><td><b>Customer</b></td><td><code>CUSTOMER</code></td><td>Particulier qui commande des produits auprès des boutiques et se fait livrer à domicile.</td></tr>
-  <tr><td><b>Shop Owner</b></td><td><code>SHOP_OWNER</code></td><td>Commerçant propriétaire d'une boutique ; gère le catalogue et prépare les commandes.</td></tr>
-  <tr><td><b>Delivery Company</b></td><td><code>COMPANY_ADMIN</code></td><td>Gestionnaire (dispatcher) d'une société de livraison partenaire ; gère les livreurs et affecte les courses.</td></tr>
-  <tr><td><b>Courier</b></td><td><code>COURIER</code></td><td>Livreur rattaché à une société ; récupère et livre les colis, encaisse le paiement.</td></tr>
-  <tr><td><b>Admin</b></td><td><code>ADMIN</code></td><td>Administrateur de la plateforme DeliverGo ; valide les boutiques et sociétés, gère les comptes et arbitre les litiges. Ce rôle n'est pas proposé à l'inscription : le compte est créé par script.</td></tr>
-  <tr><td><b>Firebase</b> <span class="small">(acteur système)</span></td><td>—</td><td>Authentifie les utilisateurs, stocke les données, diffuse les mises à jour temps réel et les notifications.</td></tr>
-</table>
-
-<h2>3.2 Besoins fonctionnels communs</h2>
-<p class="small">Priorisation MoSCoW : <span class="tag must">MUST</span> indispensable · <span class="tag should">SHOULD</span> important · <span class="tag could">COULD</span> bonus</p>
-<table>
-  <tr><th style="width:11%">ID</th><th>Besoin</th><th style="width:14%" class="c">Priorité</th><th style="width:16%">Responsable</th></tr>
-  <tr><td>COM-01</td><td>S'inscrire avec nom, e-mail, téléphone, mot de passe et <b>choix du rôle</b> (sauf Admin)</td><td class="c"><span class="tag must">MUST</span></td><td>Youssef</td></tr>
-  <tr><td>COM-02</td><td>Se connecter, rester connecté (session persistée), se déconnecter</td><td class="c"><span class="tag must">MUST</span></td><td>Youssef</td></tr>
-  <tr><td>COM-03</td><td>Être redirigé automatiquement vers l'interface correspondant à son rôle</td><td class="c"><span class="tag must">MUST</span></td><td>Youssef</td></tr>
-  <tr><td>COM-04</td><td>Réinitialiser son mot de passe par e-mail</td><td class="c"><span class="tag should">SHOULD</span></td><td>Youssef</td></tr>
-  <tr><td>COM-05</td><td>Consulter et modifier son profil (nom, téléphone, photo)</td><td class="c"><span class="tag should">SHOULD</span></td><td>Chaque membre</td></tr>
-  <tr><td>COM-06</td><td>Recevoir une notification push à chaque changement de statut le concernant</td><td class="c"><span class="tag should">SHOULD</span></td><td>Ali</td></tr>
-  <tr><td>COM-07</td><td>Écrans d'onboarding (3 slides) au premier lancement</td><td class="c"><span class="tag could">COULD</span></td><td>Safwan</td></tr>
-</table>
-<p>Les besoins propres à chaque interface (CUS-xx, SHP-xx, DLC-xx, COU-xx, ADM-xx) sont détaillés dans les <b>fiches membres</b> du chapitre 5.</p>
-
-<h2>3.3 Besoins non fonctionnels</h2>
-<table>
-  <tr><th style="width:18%">Catégorie</th><th>Exigence</th><th style="width:22%">Mesure / vérification</th></tr>
-  <tr><td><b>Ergonomie</b></td><td>Une seule charte graphique pour les 5 interfaces ; navigation par onglets en bas ; actions principales accessibles au pouce.</td><td>Revue UI par le Lead UI/UX à chaque PR</td></tr>
-  <tr><td><b>Performance</b></td><td>Affichage d'une liste &lt; 2 s ; mise à jour du statut d'une commande visible chez les autres acteurs en &lt; 3 s.</td><td>Chronométrage en recette</td></tr>
-  <tr><td><b>Sécurité</b></td><td>Toutes les requêtes API portent un jeton Firebase (JWT) ; chaque endpoint vérifie le rôle ; règles Firestore interdisant toute écriture directe depuis le client.</td><td>Tests Postman (401 / 403)</td></tr>
-  <tr><td><b>Fiabilité</b></td><td>Transitions de statut contrôlées côté serveur (machine à états) ; création de commande et décrément du stock dans une transaction.</td><td>Tests de l'API</td></tr>
-  <tr><td><b>Accessibilité</b></td><td>Contraste texte/fond ≥ 4.5:1 (WCAG AA) ; zones tactiles ≥ 44 × 44 pt ; <code>accessibilityLabel</code> sur les icônes.</td><td>Vérification du contraste</td></tr>
-  <tr><td><b>Compatibilité</b></td><td>Android 10+ et iOS 15+ ; écrans de 5" à 6.7" ; portrait uniquement.</td><td>Tests sur 2 appareils minimum</td></tr>
-  <tr><td><b>Maintenabilité</b></td><td>JavaScript uniquement (pas de TypeScript), ESLint + Prettier sans erreur, structure de dossiers imposée (§ 6.4).</td><td><code>npm run lint</code> = 0 erreur</td></tr>
-  <tr><td><b>Langue</b></td><td>Interface, code, commits et documentation technique en anglais.</td><td>Revue de code</td></tr>
-</table>
-
-<!-- =====================================================================
-     04 — UML GLOBAL
-     ===================================================================== -->
-<h1 class="chapter"><span class="num">04</span>Modélisation UML globale</h1>
-<p>Les diagrammes ci-dessous sont rédigés en <b>PlantUML</b> (sources versionnées dans <code>docs/cahier-des-charges/diagrams/</code>) et utilisent la même palette que l'application. Ils constituent la référence commune ; chaque fiche membre (chapitre 5) les complète par les diagrammes propres à son interface.</p>
-
-<figure>
-  <img src="diagrams/uc-global.svg" alt="Cas d'utilisation global">
-  <figcaption><b>Figure 1</b> — Diagramme de cas d'utilisation global de DeliverGo</figcaption>
-</figure>
-
-<figure class="tall page-break">
-  <img src="diagrams/class-domain.svg" alt="Diagramme de classes">
-  <figcaption><b>Figure 2</b> — Diagramme de classes du domaine (les stéréotypes indiquent la collection Firestore)</figcaption>
-</figure>
-
-<h2 class="page-break">4.1 Cycle de vie d'une commande</h2>
-<p>Le statut d'une commande est le point de synchronisation entre les cinq interfaces. Chaque transition n'est autorisée que pour un rôle précis et elle est <b>vérifiée côté API</b> : un Courier ne peut pas passer une commande à <code>READY</code>, un Shop Owner ne peut pas la passer à <code>DELIVERED</code>.</p>
-<figure class="medium">
-  <img src="diagrams/state-order.svg" alt="Diagramme d'états">
-  <figcaption><b>Figure 3</b> — Diagramme d'états-transitions de l'entité <code>Order</code></figcaption>
-</figure>
-<table>
-  <tr><th>Transition</th><th>Rôle autorisé</th><th>Endpoint</th></tr>
-  <tr><td><code>PENDING → ACCEPTED | REJECTED</code></td><td>SHOP_OWNER (propriétaire de la boutique)</td><td><code>PATCH /orders/:id/status</code></td></tr>
-  <tr><td><code>PENDING → CANCELLED</code></td><td>CUSTOMER (auteur de la commande)</td><td><code>PATCH /orders/:id/status</code></td></tr>
-  <tr><td><code>ACCEPTED → PREPARING → READY</code></td><td>SHOP_OWNER</td><td><code>PATCH /orders/:id/status</code></td></tr>
-  <tr><td><code>READY → ASSIGNED</code></td><td>COMPANY_ADMIN (société partenaire)</td><td><code>PATCH /orders/:id/assign</code></td></tr>
-  <tr><td><code>ASSIGNED → PICKED_UP → IN_TRANSIT → DELIVERED</code></td><td>COURIER (livreur affecté)</td><td><code>PATCH /orders/:id/status</code></td></tr>
-  <tr><td><code>ASSIGNED → READY</code> (refus)</td><td>COURIER (livreur affecté)</td><td><code>PATCH /orders/:id/decline</code></td></tr>
-  <tr><td><code>PENDING … PREPARING → CANCELLED</code> (litige)</td><td>ADMIN</td><td><code>PATCH /orders/:id/status</code></td></tr>
-</table>
-
-<figure class="tall page-break">
-  <img src="diagrams/activity-lifecycle.svg" alt="Diagramme d'activités">
-  <figcaption><b>Figure 4</b> — Diagramme d'activités en couloirs : de la commande à la livraison</figcaption>
-</figure>
-
-<h2 class="page-break">4.2 Authentification et routage par rôle</h2>
-<p>Ce scénario, commun aux cinq interfaces, est implémenté une seule fois par le Tech Lead dans <code>AuthContext</code> et <code>RootNavigator</code>. Les autres membres n'ont qu'à brancher leur navigateur d'onglets.</p>
-<figure>
-  <img src="diagrams/seq-auth.svg" alt="Séquence d'authentification">
-  <figcaption><b>Figure 5</b> — Diagramme de séquence : connexion et redirection selon le rôle</figcaption>
-</figure>
-
-<figure class="page-break">
-  <img src="diagrams/mindmap-screens.svg" alt="Carte des écrans">
-  <figcaption><b>Figure 6</b> — Carte des écrans de l'application, par interface</figcaption>
-</figure>
-
-<!-- =====================================================================
-     05 — FICHES MEMBRES
-     ===================================================================== -->
-<h1 class="chapter"><span class="num">05</span>Fiches membres : besoins et interface de chacun</h1>
-<p>Chaque fiche décrit précisément <b>ce que le membre doit livrer</b> : ses besoins fonctionnels, ses écrans, les endpoints de l'API qu'il consomme, ses diagrammes UML, sa maquette et sa branche Git. Chaque membre développe et teste son interface <b>sur son propre PC</b> avec Expo Go, puis ouvre une Pull Request vers <code>develop</code>.</p>
-
-<!-- ---------------- CUSTOMER ---------------- -->
+<!-- YOUSSEF -->
 <div class="member">
   <div class="member-head bg-customer">
     <div class="avatar">YL</div>
-    <div class="who"><b>Youssef LAGMOUCH</b><span>Chef de projet · Tech Lead — Interface <b>Customer</b></span></div>
+    <div class="who"><b>Youssef LAGMOUCH</b><span>Chef de projet — Interface <b>Customer</b></span></div>
     <div class="branch">feature/customer-interface</div>
   </div>
   <div class="member-body">
-    <p><b>Mission :</b> offrir au client une expérience d'achat fluide, de la découverte des boutiques au suivi en direct de son livreur. En tant que Tech Lead, Youssef livre aussi le socle commun (Auth, navigation par rôle, panier) dont dépendent les trois autres interfaces.</p>
-    <table>
-      <tr><th style="width:11%">ID</th><th>Besoin fonctionnel</th><th style="width:13%" class="c">Priorité</th></tr>
-      <tr><td>CUS-01</td><td>Afficher les boutiques ouvertes (image, catégorie, note, frais de livraison) avec recherche et filtre par catégorie</td><td class="c"><span class="tag must">MUST</span></td></tr>
-      <tr><td>CUS-02</td><td>Consulter une boutique et ses produits disponibles</td><td class="c"><span class="tag must">MUST</span></td></tr>
-      <tr><td>CUS-03</td><td>Ajouter / retirer des produits du panier, modifier les quantités (panier mono-boutique)</td><td class="c"><span class="tag must">MUST</span></td></tr>
-      <tr><td>CUS-04</td><td>Valider la commande : adresse de livraison, récapitulatif, paiement à la livraison</td><td class="c"><span class="tag must">MUST</span></td></tr>
-      <tr><td>CUS-05</td><td>Suivre la commande : frise de statuts + position du livreur sur la carte en temps réel</td><td class="c"><span class="tag must">MUST</span></td></tr>
-      <tr><td>CUS-06</td><td>Consulter l'historique de ses commandes et le détail de chacune</td><td class="c"><span class="tag should">SHOULD</span></td></tr>
-      <tr><td>CUS-07</td><td>Annuler une commande tant qu'elle est <code>PENDING</code></td><td class="c"><span class="tag should">SHOULD</span></td></tr>
-      <tr><td>CUS-08</td><td>Noter la boutique et le livreur après livraison</td><td class="c"><span class="tag could">COULD</span></td></tr>
-      <tr><td>CUS-09</td><td>Enregistrer plusieurs adresses (Home, Work…)</td><td class="c"><span class="tag could">COULD</span></td></tr>
-    </table>
-    <div class="grid-2">
-      <div><h4>Écrans à réaliser</h4><p class="small"><code>HomeScreen</code>, <code>ShopDetailsScreen</code>, <code>ProductDetailsScreen</code>, <code>CartScreen</code>, <code>CheckoutScreen</code>, <code>OrderTrackingScreen</code>, <code>OrdersHistoryScreen</code>, <code>ProfileScreen</code> + socle : <code>LoginScreen</code>, <code>RegisterScreen</code>, <code>RootNavigator</code>, <code>AuthContext</code>, <code>CartContext</code>.</p></div>
-      <div><h4>Endpoints consommés</h4><p class="small"><code>GET /shops</code> · <code>GET /shops/:id</code> · <code>GET /shops/:id/products</code> · <code>POST /orders</code> · <code>GET /orders</code> · <code>GET /orders/:id</code> · <code>PATCH /orders/:id/status</code> (annulation) · <code>POST /orders/:id/review</code> · temps réel : <code>orders/{id}</code>, <code>courierLocations/{id}</code>.</p></div>
-    </div>
-  </div>
-</div>
-
-<figure class="medium">
-  <img src="diagrams/uc-customer.svg" alt="Use case Customer">
-  <figcaption><b>Figure 7</b> — Cas d'utilisation de l'interface Customer</figcaption>
-</figure>
-<figure>
-  <img src="diagrams/seq-customer.svg" alt="Séquence Customer">
-  <figcaption><b>Figure 8</b> — Séquence « Passer une commande et la suivre »</figcaption>
-</figure>
-
-<div class="phone-row">
-  <div>
-    <div class="phone"><div class="screen">
+    <p><b>Objectif :</b> permettre au client de trouver une boutique, commander et suivre sa livraison en direct.</p>
+    <div class="member-grid">
+      <div><div class="phone"><div class="screen">
       <div class="status-bar"><span>9:41</span><span>●●● 100%</span></div>
       <div class="app-header"><div class="hello">Deliver to · Maarif, Casablanca ▾</div><div class="title">What are you craving?</div></div>
       <div class="search">⌕  Search shops or products</div>
@@ -372,62 +209,38 @@ Comment permettre à cinq profils d'utilisateurs aux besoins très différents d
       <div class="m-card"><div class="thumb" style="background:linear-gradient(135deg,#93C5FD,#1E3A8A)"></div><div class="meta"><b>Pharma Plus</b><span>Pharmacy · ★ 4.9 · 15–25 min</span></div><span class="price">15 MAD</span></div>
       <div class="tabbar"><div class="on"><i></i>Home</div><div><i></i>Orders</div><div><i></i>Cart</div><div><i></i>Profile</div></div>
     </div></div>
-    <div class="phone-caption">HomeScreen</div>
-  </div>
-  <div>
-    <div class="phone"><div class="screen">
-      <div class="status-bar"><span>9:41</span><span>●●● 100%</span></div>
-      <div class="app-header"><div class="hello">Order #DG-1042</div><div class="title">On the way</div></div>
-      <div class="map"><div class="route"></div><div class="pin" style="left:15%;top:66%;background:var(--accent)"></div><div class="pin" style="left:72%;top:18%;background:var(--primary)"></div><div class="pin" style="left:52%;top:21%;background:var(--courier)"></div></div>
-      <div class="m-card"><div class="thumb" style="background:#DCFCE7;border-radius:50%"></div><div class="meta"><b>Karim · Courier</b><span>Moto · arriving in 8 min</span></div><span class="pill transit">IN TRANSIT</span></div>
-      <div class="m-card" style="display:block"><b style="font-size:6.4pt">Order status</b>
-        <div style="font-size:5.8pt;line-height:1.7;margin-top:1mm"><span style="color:var(--success)">●</span> Accepted by shop<br><span style="color:var(--success)">●</span> Ready for pickup<br><span style="color:var(--success)">●</span> Picked up<br><span style="color:#2563EB">●</span> <b>In transit</b><br><span style="color:#94A3B8">○ Delivered</span></div></div>
-      <div class="btn-row"><div class="btn-ghost">Call courier</div><div class="btn-accent" style="color:#fff">Order details</div></div>
-      <div class="tabbar"><div><i></i>Home</div><div class="on"><i></i>Orders</div><div><i></i>Cart</div><div><i></i>Profile</div></div>
-    </div></div>
-    <div class="phone-caption">OrderTrackingScreen</div>
-  </div>
-</div>
-
-<!-- ---------------- SHOP OWNER ---------------- -->
-<div class="member page-break">
-  <div class="member-head bg-shop">
-    <div class="avatar">SM</div>
-    <div class="who"><b>Safwan MANSRIT</b><span>Lead UI/UX Designer — Interface <b>Shop Owner</b></span></div>
-    <div class="branch">feature/shop-owner-interface</div>
-  </div>
-  <div class="member-body">
-    <p><b>Mission :</b> donner au commerçant un outil simple pour tenir son catalogue à jour et traiter ses commandes sans perdre de temps. En tant que Lead UI/UX, Safwan conçoit les maquettes Figma des <b>cinq</b> interfaces et livre en premier le Design System (thème + composants) utilisé par toute l'équipe.</p>
-    <table>
-      <tr><th style="width:11%">ID</th><th>Besoin fonctionnel</th><th style="width:13%" class="c">Priorité</th></tr>
-      <tr><td>SHP-01</td><td>Créer et modifier sa boutique (nom, catégorie, adresse, photo, horaires)</td><td class="c"><span class="tag must">MUST</span></td></tr>
-      <tr><td>SHP-02</td><td>Ajouter, modifier et supprimer un produit (nom, description, prix, stock, photo)</td><td class="c"><span class="tag must">MUST</span></td></tr>
-      <tr><td>SHP-03</td><td>Recevoir les nouvelles commandes en temps réel (badge + son)</td><td class="c"><span class="tag must">MUST</span></td></tr>
-      <tr><td>SHP-04</td><td>Accepter ou refuser une commande, puis la passer « En préparation » et « Prête »</td><td class="c"><span class="tag must">MUST</span></td></tr>
-      <tr><td>SHP-05</td><td>Ouvrir / fermer la boutique d'un geste (toggle)</td><td class="c"><span class="tag should">SHOULD</span></td></tr>
-      <tr><td>SHP-06</td><td>Choisir sa société de livraison partenaire</td><td class="c"><span class="tag should">SHOULD</span></td></tr>
-      <tr><td>SHP-07</td><td>Tableau de bord : commandes du jour, chiffre d'affaires, produits les plus vendus</td><td class="c"><span class="tag should">SHOULD</span></td></tr>
-      <tr><td>SHP-08</td><td>Marquer un produit « en rupture » sans le supprimer</td><td class="c"><span class="tag could">COULD</span></td></tr>
-    </table>
-    <div class="grid-2">
-      <div><h4>Écrans à réaliser</h4><p class="small"><code>DashboardScreen</code>, <code>IncomingOrdersScreen</code>, <code>OrderDetailsScreen</code>, <code>ProductsScreen</code>, <code>ProductFormScreen</code>, <code>ShopSettingsScreen</code> + Design System : <code>src/theme/*</code>, <code>AppButton</code>, <code>AppInput</code>, <code>AppCard</code>, <code>StatusBadge</code>, <code>EmptyState</code>, <code>Loader</code>, <code>ScreenHeader</code>.</p></div>
-      <div><h4>Endpoints consommés</h4><p class="small"><code>GET /shops/me</code> · <code>POST /shops</code> · <code>PUT /shops/:id</code> · <code>POST /products</code> · <code>PUT /products/:id</code> · <code>DELETE /products/:id</code> · <code>GET /orders</code> · <code>PATCH /orders/:id/status</code> · <code>GET /stats/shop</code> · <code>GET /companies</code> · temps réel : <code>orders where shopId</code>.</p></div>
+    <div class="phone-caption">HomeScreen</div></div>
+      <div>
+        <table>
+          <tr><th style="width:26%">Partie</th><th>Ce qu'il construit</th></tr>
+          <tr><td><b>Frontend</b><br><code>features/customer/</code></td><td>Home (boutiques), Shop details, Cart, Checkout, Order tracking (carte), My orders, Profile</td></tr>
+          <tr><td><b>Backend</b><br><code>routes/customer.js</code></td><td><code>POST /orders</code> · <code>GET /orders/mine</code> · <code>PATCH /orders/:id/cancel</code> · <code>POST /orders/:id/review</code></td></tr>
+          <tr><td><b>Base</b></td><td><code>reviews</code>, adresses dans <code>users</code></td></tr>
+        </table>
+        <h4>Ses tâches sur son PC</h4>
+        <ol class="steps">
+          <li>Créer le projet de départ (Expo + Firebase + dossier <code>functions</code>) et le pousser sur <code>develop</code>.</li>
+          <li>Écrans <b>Login / Register</b> et navigation qui ouvre la bonne interface selon le rôle.</li>
+          <li>Écrans du client et panier (<code>CartContext</code>).</li>
+          <li>Routes de commande dans <code>customer.js</code>, testées avec Postman.</li>
+          <li>Suivi en temps réel de la commande avec la carte de Hatim.</li>
+        </ol>
+      </div>
     </div>
   </div>
 </div>
 
-<figure class="medium">
-  <img src="diagrams/uc-shop.svg" alt="Use case Shop Owner">
-  <figcaption><b>Figure 9</b> — Cas d'utilisation de l'interface Shop Owner</figcaption>
-</figure>
-<figure>
-  <img src="diagrams/seq-shop.svg" alt="Séquence Shop Owner">
-  <figcaption><b>Figure 10</b> — Séquence « Traiter une commande entrante »</figcaption>
-</figure>
-
-<div class="phone-row">
-  <div>
-    <div class="phone"><div class="screen">
+<!-- SAFWAN -->
+<div class="member page-break">
+  <div class="member-head bg-shop">
+    <div class="avatar">SM</div>
+    <div class="who"><b>Safwan MANSRIT</b><span>Lead UI/UX — Interface <b>Shop Owner</b></span></div>
+    <div class="branch">feature/shop-owner-interface</div>
+  </div>
+  <div class="member-body">
+    <p><b>Objectif :</b> permettre au commerçant de gérer sa boutique et de traiter ses commandes rapidement.</p>
+    <div class="member-grid">
+      <div><div class="phone"><div class="screen">
       <div class="status-bar"><span>9:41</span><span>●●● 100%</span></div>
       <div class="app-header"><div class="hello">Atlas Bakery · <span style="color:var(--success);font-weight:700">Open</span> <span class="toggle"></span></div><div class="title">Incoming orders</div></div>
       <div class="chips"><span class="on">New (2)</span><span>Preparing</span><span>Ready</span></div>
@@ -437,76 +250,38 @@ Comment permettre à cinq profils d'utilisateurs aux besoins très différents d
         <div class="btn-row" style="margin:1.6mm 0 0"><div style="background:#FEE2E2;color:#991B1B">Reject</div><div style="background:var(--shop);color:#fff">Accept</div></div></div>
       <div class="tabbar"><div><i></i>Dashboard</div><div class="on"><i></i>Orders</div><div><i></i>Products</div><div><i></i>Shop</div></div>
     </div></div>
-    <div class="phone-caption">IncomingOrdersScreen</div>
-  </div>
-  <div>
-    <div class="phone"><div class="screen">
-      <div class="status-bar"><span>9:41</span><span>●●● 100%</span></div>
-      <div class="app-header"><div class="hello">‹ Products</div><div class="title">Add product</div></div>
-      <div class="m-card" style="justify-content:center;height:18mm;border:1px dashed #CBD5E1;box-shadow:none;color:var(--muted)">+  Upload photo</div>
-      <div class="field"><label>Name</label><div>Almond croissant</div></div>
-      <div class="field"><label>Description</label><div>Butter croissant with almond cream</div></div>
-      <div class="grid-2" style="gap:1.6mm;margin:0 3.5mm 1.8mm"><div class="field" style="margin:0"><label>Price (MAD)</label><div>8.00</div></div><div class="field" style="margin:0"><label>Stock</label><div>40</div></div></div>
-      <div class="field"><label>Available</label><div>Yes <span class="toggle" style="float:right"></span></div></div>
-      <div class="btn-primary" style="background:var(--shop)">Save product</div>
-      <div class="tabbar"><div><i></i>Dashboard</div><div><i></i>Orders</div><div class="on"><i></i>Products</div><div><i></i>Shop</div></div>
-    </div></div>
-    <div class="phone-caption">ProductFormScreen</div>
-  </div>
-</div>
-
-<!-- ---------------- DELIVERY COMPANY ---------------- -->
-<div class="member page-break">
-  <div class="member-head bg-company">
-    <div class="avatar">AI</div>
-    <div class="who"><b>Ali IDRISSI MAMAR</b><span>Lead Backend · API — Interface <b>Delivery Company</b></span></div>
-    <div class="branch">feature/delivery-company-interface</div>
-  </div>
-  <div class="member-body">
-    <p><b>Mission :</b> permettre au dispatcher d'une société de livraison de piloter sa flotte et d'affecter chaque commande prête au bon livreur. En tant que Lead Backend, Ali conçoit et développe l'<b>API REST unifiée</b> (chapitre 7) consommée par les cinq interfaces : il livre le contrat d'API dès le sprint 0 pour que les autres puissent travailler avec des données réelles.</p>
-    <table>
-      <tr><th style="width:11%">ID</th><th>Besoin fonctionnel</th><th style="width:13%" class="c">Priorité</th></tr>
-      <tr><td>DLC-01</td><td>Créer et modifier le profil de la société (nom, zones desservies, tarif de base)</td><td class="c"><span class="tag must">MUST</span></td></tr>
-      <tr><td>DLC-02</td><td>Ajouter un livreur (création de son compte COURIER), le désactiver</td><td class="c"><span class="tag must">MUST</span></td></tr>
-      <tr><td>DLC-03</td><td>Voir la liste des commandes <code>READY</code> des boutiques partenaires</td><td class="c"><span class="tag must">MUST</span></td></tr>
-      <tr><td>DLC-04</td><td>Affecter une commande à un livreur en ligne et disponible</td><td class="c"><span class="tag must">MUST</span></td></tr>
-      <tr><td>DLC-05</td><td>Voir l'état de chaque livreur (en ligne, en course, hors ligne)</td><td class="c"><span class="tag should">SHOULD</span></td></tr>
-      <tr><td>DLC-06</td><td>Carte de la flotte en temps réel</td><td class="c"><span class="tag should">SHOULD</span></td></tr>
-      <tr><td>DLC-07</td><td>Statistiques : livraisons du jour, délai moyen, chiffre d'affaires livraison</td><td class="c"><span class="tag should">SHOULD</span></td></tr>
-      <tr><td>DLC-08</td><td>Réaffecter une livraison refusée ou bloquée</td><td class="c"><span class="tag could">COULD</span></td></tr>
-    </table>
-    <div class="grid-2">
-      <div><h4>Écrans à réaliser</h4><p class="small"><code>CompanyDashboardScreen</code>, <code>DispatchScreen</code>, <code>CouriersScreen</code>, <code>CourierFormScreen</code>, <code>FleetMapScreen</code>, <code>PartnersScreen</code> + Backend : <code>functions/</code> (Express), <code>firestore.rules</code>, <code>firestore.indexes.json</code>, script de <i>seed</i>, collection Postman.</p></div>
-      <div><h4>Endpoints consommés</h4><p class="small"><code>GET/PUT /companies/me</code> · <code>GET /orders?status=READY</code> · <code>GET /companies/me/couriers</code> · <code>POST /companies/me/couriers</code> · <code>PATCH /couriers/:id</code> · <code>PATCH /orders/:id/assign</code> · <code>GET /stats/company</code> · temps réel : <code>courierLocations</code>.</p></div>
+    <div class="phone-caption">IncomingOrdersScreen</div></div>
+      <div>
+        <table>
+          <tr><th style="width:26%">Partie</th><th>Ce qu'il construit</th></tr>
+          <tr><td><b>Frontend</b><br><code>features/shopOwner/</code></td><td>Dashboard, Incoming orders, Order details, Products, Product form, Shop settings</td></tr>
+          <tr><td><b>Backend</b><br><code>routes/shops.js</code></td><td><code>GET /shops</code> · <code>GET/POST/PUT /shops/me</code> · <code>GET/POST/PUT/DELETE /products</code> · <code>PATCH /orders/:id/prepare</code> · <code>GET /stats/shop</code></td></tr>
+          <tr><td><b>Base</b></td><td><code>shops</code>, <code>products</code> (+ photos dans Firebase Storage)</td></tr>
+        </table>
+        <h4>Ses tâches sur son PC</h4>
+        <ol class="steps">
+          <li><b>En premier :</b> maquettes Figma des 5 interfaces et validation par l'équipe.</li>
+          <li>Thème (<code>src/theme</code>) et composants communs (<code>AppButton</code>, <code>AppInput</code>, <code>AppCard</code>, <code>StatusBadge</code>…).</li>
+          <li>Écrans du commerçant (catalogue, commandes entrantes).</li>
+          <li>Routes boutique et produits dans <code>shops.js</code>.</li>
+          <li>Relire l'aspect visuel de chaque Pull Request.</li>
+        </ol>
+      </div>
     </div>
   </div>
 </div>
 
-<figure class="medium">
-  <img src="diagrams/uc-company.svg" alt="Use case Delivery Company">
-  <figcaption><b>Figure 11</b> — Cas d'utilisation de l'interface Delivery Company</figcaption>
-</figure>
-<figure>
-  <img src="diagrams/seq-company.svg" alt="Séquence Delivery Company">
-  <figcaption><b>Figure 12</b> — Séquence « Affecter un livreur à une commande prête »</figcaption>
-</figure>
-
-<div class="phone-row">
-  <div>
-    <div class="phone"><div class="screen">
-      <div class="status-bar"><span>9:41</span><span>●●● 100%</span></div>
-      <div class="app-header"><div class="hello">Speedy Express · Dispatcher</div><div class="title">Today</div></div>
-      <div class="stat-row"><div><b>42</b><span>Deliveries</span></div><div><b>27 min</b><span>Avg. time</span></div><div><b>6 / 9</b><span>Couriers online</span></div><div><b>630 MAD</b><span>Delivery revenue</span></div></div>
-      <div style="padding:0 3.5mm 1.4mm;font-weight:800;font-size:7pt">Ready for pickup</div>
-      <div class="m-card"><div class="thumb" style="background:linear-gradient(135deg,#FDBA74,#F97316)"></div><div class="meta"><b>#DG-1042 · Atlas Bakery</b><span>→ Maarif · 2.1 km</span></div><span class="pill ready">READY</span></div>
-      <div class="m-card"><div class="thumb" style="background:linear-gradient(135deg,#93C5FD,#1E3A8A)"></div><div class="meta"><b>#DG-1039 · Pharma Plus</b><span>→ Gauthier · 3.4 km</span></div><span class="pill ready">READY</span></div>
-      <div class="btn-primary" style="background:var(--company)">Assign couriers</div>
-      <div class="tabbar"><div class="on"><i></i>Dashboard</div><div><i></i>Dispatch</div><div><i></i>Couriers</div><div><i></i>Map</div></div>
-    </div></div>
-    <div class="phone-caption">CompanyDashboardScreen</div>
+<!-- ALI -->
+<div class="member page-break">
+  <div class="member-head bg-company">
+    <div class="avatar">AI</div>
+    <div class="who"><b>Ali IDRISSI MAMAR</b><span>Lead Backend — Interface <b>Delivery Company</b></span></div>
+    <div class="branch">feature/delivery-company-interface</div>
   </div>
-  <div>
-    <div class="phone"><div class="screen">
+  <div class="member-body">
+    <p><b>Objectif :</b> permettre à la société de livraison de gérer ses livreurs et d'affecter chaque commande prête.</p>
+    <div class="member-grid">
+      <div><div class="phone"><div class="screen">
       <div class="status-bar"><span>9:41</span><span>●●● 100%</span></div>
       <div class="app-header"><div class="hello">‹ Dispatch · #DG-1042</div><div class="title">Choose a courier</div></div>
       <div class="m-card"><div class="thumb" style="background:#DCFCE7;border-radius:50%"></div><div class="meta"><b>Karim A. · Moto</b><span>● Online · 0.6 km away</span></div><span style="color:var(--company);font-weight:800;font-size:9pt">◉</span></div>
@@ -516,62 +291,38 @@ Comment permettre à cinq profils d'utilisateurs aux besoins très différents d
       <div class="btn-primary" style="background:var(--company)">Assign to Karim</div>
       <div class="tabbar"><div><i></i>Dashboard</div><div class="on"><i></i>Dispatch</div><div><i></i>Couriers</div><div><i></i>Map</div></div>
     </div></div>
-    <div class="phone-caption">DispatchScreen</div>
-  </div>
-</div>
-
-<!-- ---------------- COURIER ---------------- -->
-<div class="member page-break">
-  <div class="member-head bg-courier">
-    <div class="avatar">HE</div>
-    <div class="who"><b>Hatim ENNAWAZI</b><span>Lead Géolocalisation · Cartes — Interface <b>Courier</b></span></div>
-    <div class="branch">feature/courier-interface</div>
-  </div>
-  <div class="member-body">
-    <p><b>Mission :</b> guider le livreur de l'acceptation de la course jusqu'à la remise du colis, avec une interface utilisable d'une main et lisible en extérieur. En tant que Lead Géolocalisation, Hatim fournit le composant carte <code>DeliveryMap</code> et le hook de suivi GPS <code>useLocationTracker</code> réutilisés par les interfaces Customer et Delivery Company, ainsi que la configuration des notifications push.</p>
-    <table>
-      <tr><th style="width:11%">ID</th><th>Besoin fonctionnel</th><th style="width:13%" class="c">Priorité</th></tr>
-      <tr><td>COU-01</td><td>Passer en ligne / hors ligne (disponibilité pour le dispatch)</td><td class="c"><span class="tag must">MUST</span></td></tr>
-      <tr><td>COU-02</td><td>Recevoir une nouvelle course (notification + écran de demande) et l'accepter ou la refuser</td><td class="c"><span class="tag must">MUST</span></td></tr>
-      <tr><td>COU-03</td><td>Voir l'itinéraire boutique → client sur la carte et ouvrir la navigation (Google Maps / Apple Plans)</td><td class="c"><span class="tag must">MUST</span></td></tr>
-      <tr><td>COU-04</td><td>Mettre à jour le statut : « Picked up », « On the way », « Delivered »</td><td class="c"><span class="tag must">MUST</span></td></tr>
-      <tr><td>COU-05</td><td>Partager automatiquement sa position toutes les 10 s pendant une course</td><td class="c"><span class="tag must">MUST</span></td></tr>
-      <tr><td>COU-06</td><td>Appeler le client ou la boutique en un geste</td><td class="c"><span class="tag should">SHOULD</span></td></tr>
-      <tr><td>COU-07</td><td>Historique des livraisons et gains (jour / semaine)</td><td class="c"><span class="tag should">SHOULD</span></td></tr>
-      <tr><td>COU-08</td><td>Afficher le montant à encaisser (Cash on Delivery) avant confirmation</td><td class="c"><span class="tag should">SHOULD</span></td></tr>
-    </table>
-    <div class="grid-2">
-      <div><h4>Écrans à réaliser</h4><p class="small"><code>CourierHomeScreen</code>, <code>DeliveryRequestScreen</code>, <code>ActiveDeliveryScreen</code>, <code>DeliveryHistoryScreen</code>, <code>EarningsScreen</code> + partagés : <code>DeliveryMap</code> (composant), <code>useLocationTracker</code> (hook), service de notifications push (<code>expo-notifications</code>).</p></div>
-      <div><h4>Endpoints consommés</h4><p class="small"><code>PATCH /couriers/me/availability</code> · <code>PUT /couriers/me/location</code> · <code>GET /orders?status=ASSIGNED</code> · <code>PATCH /orders/:id/status</code> · <code>PATCH /orders/:id/decline</code> · <code>GET /couriers/me/earnings</code> · temps réel : <code>orders where courierId</code>.</p></div>
+    <div class="phone-caption">DispatchScreen</div></div>
+      <div>
+        <table>
+          <tr><th style="width:26%">Partie</th><th>Ce qu'il construit</th></tr>
+          <tr><td><b>Frontend</b><br><code>features/company/</code></td><td>Dashboard, Dispatch (commandes prêtes), Couriers, Add courier, Fleet map</td></tr>
+          <tr><td><b>Backend</b><br><code>routes/companies.js</code></td><td><code>GET/PUT /companies/me</code> · <code>GET/POST /companies/me/couriers</code> · <code>GET /companies/me/orders</code> · <code>PATCH /orders/:id/assign</code> · <code>GET /stats/company</code></td></tr>
+          <tr><td><b>Base</b></td><td><code>companies</code>, <code>couriers</code> + socle commun <code>orders</code></td></tr>
+        </table>
+        <h4>Ses tâches sur son PC</h4>
+        <ol class="steps">
+          <li><b>En premier :</b> socle du backend partagé (<code>app.js</code>, vérification du jeton, contrôle du rôle, format de réponse).</li>
+          <li>Fichier commun <code>orders.js</code> : statuts d'une commande et qui peut les changer.</li>
+          <li>Écrans de la société de livraison.</li>
+          <li>Routes société et affectation dans <code>companies.js</code>.</li>
+          <li>Relire les routes backend des autres membres.</li>
+        </ol>
+      </div>
     </div>
   </div>
 </div>
 
-<figure class="medium">
-  <img src="diagrams/uc-courier.svg" alt="Use case Courier">
-  <figcaption><b>Figure 13</b> — Cas d'utilisation de l'interface Courier</figcaption>
-</figure>
-<figure>
-  <img src="diagrams/seq-courier.svg" alt="Séquence Courier">
-  <figcaption><b>Figure 14</b> — Séquence « Effectuer une livraison avec suivi GPS »</figcaption>
-</figure>
-
-<div class="phone-row">
-  <div>
-    <div class="phone"><div class="screen">
-      <div class="status-bar"><span>9:41</span><span>●●● 100%</span></div>
-      <div class="app-header"><div class="hello">Hi Karim · Speedy Express</div><div class="title">You are online <span class="toggle"></span></div></div>
-      <div class="stat-row"><div><b>8</b><span>Deliveries today</span></div><div><b>160 MAD</b><span>Earnings today</span></div></div>
-      <div class="m-card" style="display:block;border:1.5px solid var(--courier)"><div style="display:flex;justify-content:space-between"><b style="font-size:7pt">New delivery request</b><span style="font-weight:800;color:var(--courier)">00:24</span></div>
-        <div style="font-size:5.8pt;color:var(--muted);line-height:1.6;margin:1mm 0">Pickup: Atlas Bakery · 0.6 km<br>Drop-off: Maarif · 2.1 km<br>Collect: <b style="color:var(--ink)">58.00 MAD</b></div>
-        <div class="btn-row" style="margin:1.4mm 0 0"><div style="background:#F1F5F9;color:var(--text)">Decline</div><div style="background:var(--courier);color:#fff">Accept</div></div></div>
-      <div style="padding:0 3.5mm 1mm;font-weight:700;font-size:6.2pt;color:var(--muted)">Waiting for new requests…</div>
-      <div class="tabbar"><div class="on"><i></i>Home</div><div><i></i>History</div><div><i></i>Earnings</div><div><i></i>Profile</div></div>
-    </div></div>
-    <div class="phone-caption">CourierHomeScreen</div>
+<!-- HATIM -->
+<div class="member page-break">
+  <div class="member-head bg-courier">
+    <div class="avatar">HE</div>
+    <div class="who"><b>Hatim ENNAWAZI</b><span>Lead Cartes · GPS — Interface <b>Courier</b></span></div>
+    <div class="branch">feature/courier-interface</div>
   </div>
-  <div>
-    <div class="phone"><div class="screen">
+  <div class="member-body">
+    <p><b>Objectif :</b> guider le livreur de la boutique jusqu'au client et partager sa position en direct.</p>
+    <div class="member-grid">
+      <div><div class="phone"><div class="screen">
       <div class="status-bar"><span>9:41</span><span>●●● 100%</span></div>
       <div class="app-header"><div class="hello">#DG-1042 · Step 2 of 3</div><div class="title">Deliver to Sara B.</div></div>
       <div class="map" style="height:42mm"><div class="route"></div><div class="pin" style="left:15%;top:66%;background:var(--courier)"></div><div class="pin" style="left:72%;top:18%;background:var(--accent)"></div></div>
@@ -580,49 +331,38 @@ Comment permettre à cinq profils d'utilisateurs aux besoins très différents d
       <div class="btn-primary" style="background:var(--courier)">Delivered · collect 58.00 MAD</div>
       <div class="tabbar"><div class="on"><i></i>Home</div><div><i></i>History</div><div><i></i>Earnings</div><div><i></i>Profile</div></div>
     </div></div>
-    <div class="phone-caption">ActiveDeliveryScreen</div>
-  </div>
-</div>
-
-<!-- ---------------- ADMIN ---------------- -->
-<div class="member page-break">
-  <div class="member-head bg-admin">
-    <div class="avatar">AE</div>
-    <div class="who"><b>Amine EL BAHRAOUI</b><span>Lead QA · Release — Interface <b>Admin</b></span></div>
-    <div class="branch">feature/admin-interface</div>
-  </div>
-  <div class="member-body">
-    <p><b>Mission :</b> garantir la confiance dans la plateforme. L'administrateur valide les boutiques et les sociétés de livraison avant leur mise en ligne, gère les comptes, supervise toutes les commandes et arbitre les litiges. En tant que Lead QA, Amine garantit aussi la qualité de l'ensemble : configuration ESLint/Prettier, plan de tests, données de démonstration, recette finale et build APK.</p>
-    <table>
-      <tr><th style="width:11%">ID</th><th>Besoin fonctionnel</th><th style="width:13%" class="c">Priorité</th></tr>
-      <tr><td>ADM-01</td><td>Tableau de bord global : commandes du jour, chiffre d'affaires de la plateforme, boutiques, sociétés et livreurs actifs</td><td class="c"><span class="tag must">MUST</span></td></tr>
-      <tr><td>ADM-02</td><td>Valider ou refuser (avec motif) une nouvelle boutique avant sa publication</td><td class="c"><span class="tag must">MUST</span></td></tr>
-      <tr><td>ADM-03</td><td>Valider ou refuser une nouvelle société de livraison</td><td class="c"><span class="tag must">MUST</span></td></tr>
-      <tr><td>ADM-04</td><td>Rechercher un utilisateur par nom, e-mail ou rôle et consulter son profil</td><td class="c"><span class="tag must">MUST</span></td></tr>
-      <tr><td>ADM-05</td><td>Suspendre ou réactiver un compte</td><td class="c"><span class="tag should">SHOULD</span></td></tr>
-      <tr><td>ADM-06</td><td>Consulter toutes les commandes (filtres par statut, boutique, société) et annuler une commande en litige</td><td class="c"><span class="tag should">SHOULD</span></td></tr>
-      <tr><td>ADM-07</td><td>Gérer les catégories de boutiques (Grocery, Bakery, Pharmacy…)</td><td class="c"><span class="tag could">COULD</span></td></tr>
-      <tr><td>ADM-08</td><td>Modérer les avis (masquer un commentaire inapproprié)</td><td class="c"><span class="tag could">COULD</span></td></tr>
-    </table>
-    <div class="grid-2">
-      <div><h4>Écrans à réaliser</h4><p class="small"><code>AdminDashboardScreen</code>, <code>ApprovalsScreen</code>, <code>UsersScreen</code>, <code>UserDetailsScreen</code>, <code>AllOrdersScreen</code>, <code>CategoriesScreen</code> + qualité : <code>.eslintrc.js</code>, <code>.prettierrc</code>, plan de tests, script <i>seed</i> (comptes de démo pour les 5 rôles), build EAS.</p></div>
-      <div><h4>Endpoints consommés</h4><p class="small"><code>GET /admin/stats</code> · <code>GET /admin/approvals</code> · <code>PATCH /admin/shops/:id/approval</code> · <code>PATCH /admin/companies/:id/approval</code> · <code>GET /admin/users</code> · <code>PATCH /admin/users/:id</code> · <code>GET /orders</code> (toutes) · <code>PATCH /orders/:id/status</code> (annulation) · <code>/admin/categories</code>.</p></div>
+    <div class="phone-caption">ActiveDeliveryScreen</div></div>
+      <div>
+        <table>
+          <tr><th style="width:26%">Partie</th><th>Ce qu'il construit</th></tr>
+          <tr><td><b>Frontend</b><br><code>features/courier/</code></td><td>Home (en ligne / hors ligne), Delivery request, Active delivery (carte), History, Earnings</td></tr>
+          <tr><td><b>Backend</b><br><code>routes/couriers.js</code></td><td><code>PATCH /couriers/me/availability</code> · <code>GET /couriers/me/deliveries</code> · <code>PATCH /orders/:id/delivery-status</code> · <code>PUT /couriers/me/location</code> · <code>GET /couriers/me/earnings</code></td></tr>
+          <tr><td><b>Base</b></td><td><code>courierLocations</code></td></tr>
+        </table>
+        <h4>Ses tâches sur son PC</h4>
+        <ol class="steps">
+          <li>Composant carte commun <code>DeliveryMap</code> (react-native-maps), utilisé aussi par Youssef et Ali.</li>
+          <li>Suivi GPS <code>useLocationTracker</code> (expo-location), position envoyée toutes les 10 s.</li>
+          <li>Écrans du livreur.</li>
+          <li>Routes livreur dans <code>couriers.js</code>.</li>
+          <li>Notifications push (nouvelle course, changement de statut).</li>
+        </ol>
+      </div>
     </div>
   </div>
 </div>
 
-<figure class="medium">
-  <img src="diagrams/uc-admin.svg" alt="Use case Admin">
-  <figcaption><b>Figure 15</b> — Cas d'utilisation de l'interface Admin</figcaption>
-</figure>
-<figure>
-  <img src="diagrams/seq-admin.svg" alt="Séquence Admin">
-  <figcaption><b>Figure 16</b> — Séquence « Valider une nouvelle boutique »</figcaption>
-</figure>
-
-<div class="phone-row">
-  <div>
-    <div class="phone"><div class="screen">
+<!-- AMINE -->
+<div class="member page-break">
+  <div class="member-head bg-admin">
+    <div class="avatar">AE</div>
+    <div class="who"><b>Amine EL BAHRAOUI</b><span>Lead Qualité — Interface <b>Admin</b></span></div>
+    <div class="branch">feature/admin-interface</div>
+  </div>
+  <div class="member-body">
+    <p><b>Objectif :</b> superviser la plateforme : valider les nouveaux comptes professionnels, gérer les utilisateurs et suivre l'activité.</p>
+    <div class="member-grid">
+      <div><div class="phone"><div class="screen">
       <div class="status-bar"><span>9:41</span><span>●●● 100%</span></div>
       <div class="app-header"><div class="hello">DeliverGo · Admin</div><div class="title">Platform overview</div></div>
       <div class="stat-row"><div><b>318</b><span>Orders today</span></div><div><b>12.4k MAD</b><span>Revenue today</span></div><div><b>86</b><span>Active shops</span></div><div><b>54</b><span>Couriers online</span></div></div>
@@ -632,825 +372,184 @@ Comment permettre à cinq profils d'utilisateurs aux besoins très différents d
       <div class="btn-primary" style="background:var(--admin)">Review approvals</div>
       <div class="tabbar"><div class="on"><i></i>Overview</div><div><i></i>Approvals</div><div><i></i>Users</div><div><i></i>Orders</div></div>
     </div></div>
-    <div class="phone-caption">AdminDashboardScreen</div>
-  </div>
-  <div>
-    <div class="phone"><div class="screen">
-      <div class="status-bar"><span>9:41</span><span>●●● 100%</span></div>
-      <div class="app-header"><div class="hello">Approvals</div><div class="title">New shop request</div></div>
-      <div class="m-card" style="height:22mm;background:linear-gradient(135deg,#FDBA74,#F97316)"></div>
-      <div class="field"><label>Shop name</label><div>Atlas Bakery</div></div>
-      <div class="field"><label>Owner</label><div>Safae R. · +212 6 12 34 56 78</div></div>
-      <div class="field"><label>Category · Address</label><div>Bakery · Maarif, Casablanca</div></div>
-      <div class="field"><label>Delivery partner</label><div>Speedy Express</div></div>
-      <div class="btn-row"><div style="background:#FEE2E2;color:#991B1B">Reject</div><div style="background:var(--admin);color:#fff">Approve shop</div></div>
-      <div class="tabbar"><div><i></i>Overview</div><div class="on"><i></i>Approvals</div><div><i></i>Users</div><div><i></i>Orders</div></div>
-    </div></div>
-    <div class="phone-caption">ApprovalsScreen</div>
+    <div class="phone-caption">AdminDashboardScreen</div></div>
+      <div>
+        <table>
+          <tr><th style="width:26%">Partie</th><th>Ce qu'il construit</th></tr>
+          <tr><td><b>Frontend</b><br><code>features/admin/</code></td><td>Overview (statistiques), Approvals, Users, User details, All orders, Categories</td></tr>
+          <tr><td><b>Backend</b><br><code>routes/admin.js</code></td><td><code>GET /admin/stats</code> · <code>GET /admin/approvals</code> · <code>PATCH /admin/shops/:id/approval</code> · <code>PATCH /admin/companies/:id/approval</code> · <code>GET/PATCH /admin/users</code> · <code>/admin/categories</code></td></tr>
+          <tr><td><b>Base</b></td><td><code>categories</code> + champ <code>isApproved</code> des boutiques et sociétés</td></tr>
+        </table>
+        <h4>Ses tâches sur son PC</h4>
+        <ol class="steps">
+          <li>Règles de code communes (ESLint + Prettier) pour que tout le monde écrive pareil.</li>
+          <li>Script de données de test (<code>seed</code>) : un compte de démo par rôle.</li>
+          <li>Écrans de l'administrateur.</li>
+          <li>Routes admin dans <code>admin.js</code>.</li>
+          <li>Tests de bout en bout avant la soutenance et création du fichier <b>APK</b>.</li>
+        </ol>
+      </div>
+    </div>
   </div>
 </div>
 
-<!-- =====================================================================
-     06 — ARCHITECTURE
-     ===================================================================== -->
-<h1 class="chapter"><span class="num">06</span>Architecture technique</h1>
+<!-- ============================ 04 API ============================ -->
+<h1 class="chapter"><span class="num">04</span>Connexion des interfaces par l'API</h1>
 
-<h2>6.1 Choix technologiques</h2>
-<table>
-  <tr><th style="width:18%">Couche</th><th style="width:30%">Technologie</th><th>Justification</th></tr>
-  <tr><td><b>Mobile</b></td><td>React Native + <b>Expo</b> (dernier SDK stable)</td><td>Vu en TP ; un seul code pour Android et iOS ; test immédiat sur téléphone avec Expo Go.</td></tr>
-  <tr><td><b>Langage</b></td><td><b>JavaScript</b> (ES2022) — <i>pas de TypeScript</i></td><td>Exigence du module ; même niveau que les TP.</td></tr>
-  <tr><td><b>Navigation</b></td><td>React Navigation (native-stack + bottom-tabs)</td><td>Standard du cours ; un navigateur d'onglets par rôle.</td></tr>
-  <tr><td><b>État global</b></td><td>Context API + <code>useReducer</code> (Auth, Cart)</td><td>Suffisant pour le projet, sans ajouter Redux.</td></tr>
-  <tr><td><b>Stockage local</b></td><td>AsyncStorage</td><td>Persistance du panier et du profil (mode hors ligne léger).</td></tr>
-  <tr><td><b>HTTP</b></td><td>axios (instance unique + intercepteurs)</td><td>Ajout automatique du jeton JWT, gestion centralisée des erreurs.</td></tr>
-  <tr><td><b>Authentification</b></td><td>Firebase Authentication</td><td>Gestion sécurisée des comptes, jetons JWT vérifiables côté serveur.</td></tr>
-  <tr><td><b>Base de données</b></td><td>Cloud Firestore</td><td>NoSQL temps réel (<code>onSnapshot</code>) idéal pour le suivi des commandes.</td></tr>
-  <tr><td><b>Backend / API</b></td><td>Cloud Functions (Node.js) + <b>Express</b></td><td>API REST unifiée : logique métier, contrôle des rôles et des transitions en un seul endroit.</td></tr>
-  <tr><td><b>Fichiers</b></td><td>Firebase Storage</td><td>Photos des produits, boutiques et avatars.</td></tr>
-  <tr><td><b>Cartes / GPS</b></td><td>react-native-maps + expo-location</td><td>Affichage de la carte et suivi de position.</td></tr>
-  <tr><td><b>Notifications</b></td><td>expo-notifications (Expo Push)</td><td>Alertes à chaque changement de statut.</td></tr>
-  <tr><td><b>Qualité</b></td><td>ESLint (config Expo) + Prettier</td><td>Style de code uniforme entre les 4 membres.</td></tr>
-</table>
-
-<h2>6.2 Architecture en couches</h2>
-<p>L'application suit une architecture en trois couches : <b>présentation</b> (écrans de chaque interface), <b>couche partagée</b> (Design System, navigation, contextes, services, client API) et <b>backend Firebase</b>. Règle d'or : <b>un écran n'appelle jamais directement axios ou Firestore</b> ; il passe toujours par un service (<code>src/services</code>) ou un hook (<code>src/hooks</code>).</p>
+<h2>4.1 Le principe</h2>
+<p>Les cinq interfaces ne communiquent jamais directement entre elles : elles passent toutes par <b>le même backend</b>. Quand une interface change une commande, le backend l'enregistre dans <b>la base Firestore commune</b>, et les autres interfaces voient le changement <b>en temps réel</b>.</p>
 <figure>
-  <img src="diagrams/component-architecture.svg" alt="Diagramme de composants">
-  <figcaption><b>Figure 17</b> — Diagramme de composants : application mobile et backend Firebase</figcaption>
+  <img src="diagrams/component-architecture.svg" alt="Architecture" style="max-height:105mm">
+  <figcaption><b>Figure 1</b> — Les 5 interfaces dans une seule application, reliées au backend et à la base partagés</figcaption>
 </figure>
 
-<div class="callout"><span class="t">Décision d'architecture : un seul chemin d'écriture</span>
-Toutes les <b>écritures</b> passent par l'API REST (validation, rôle, transition de statut, transaction). Le client n'utilise le SDK Firestore qu'en <b>lecture temps réel</b> (<code>onSnapshot</code>) sur les commandes et les positions. Les règles Firestore interdisent donc toute écriture depuis l'application : la logique métier ne peut pas être contournée.</div>
-
-<figure class="medium page-break">
-  <img src="diagrams/deployment.svg" alt="Diagramme de déploiement">
-  <figcaption><b>Figure 18</b> — Diagramme de déploiement</figcaption>
-</figure>
-
-<div class="callout warn"><span class="t">Environnement de développement</span>
-Chaque membre lance le backend en local avec <b>Firebase Emulator Suite</b> (<code>firebase emulators:start</code>) : gratuit, sans risque pour les données partagées, et sans carte bancaire. Le déploiement des Cloud Functions sur le projet Firebase partagé (offre Blaze, quota gratuit) est réservé au Tech Lead et au Lead Backend.</div>
-
-<h2>6.3 Navigation par rôle</h2>
-<pre><span class="file">src/navigation/RootNavigator.js</span><code class="language-javascript">import React from 'react';
-import { NavigationContainer } from '@react-navigation/native';
-import { useAuth } from '../context/AuthContext';
-import Loader from '../components/Loader';
-import AuthStack from './AuthStack';
-import CustomerTabs from '../features/customer/CustomerTabs';
-import ShopOwnerTabs from '../features/shopOwner/ShopOwnerTabs';
-import CompanyTabs from '../features/company/CompanyTabs';
-import CourierTabs from '../features/courier/CourierTabs';
-import AdminTabs from '../features/admin/AdminTabs';
-import { ROLES } from '../utils/constants';
-
-const NAVIGATORS = {
-  [ROLES.CUSTOMER]: CustomerTabs,
-  [ROLES.SHOP_OWNER]: ShopOwnerTabs,
-  [ROLES.COMPANY_ADMIN]: CompanyTabs,
-  [ROLES.COURIER]: CourierTabs,
-  [ROLES.ADMIN]: AdminTabs,
-};
-
-export default function RootNavigator() {
-  const { user, isLoading } = useAuth();
-
-  if (isLoading) {
-    return &lt;Loader fullScreen /&gt;;
-  }
-
-  const RoleNavigator = user ? NAVIGATORS[user.role] : AuthStack;
-
-  return (
-    &lt;NavigationContainer&gt;
-      &lt;RoleNavigator /&gt;
-    &lt;/NavigationContainer&gt;
-  );
-}</code></pre>
-
-<h2 class="page-break">6.4 Arborescence du projet</h2>
-<p>La structure est <b>imposée</b> : chaque membre ne modifie que son dossier <code>src/features/&lt;role&gt;</code>, sauf pour sa responsabilité transverse. Cela limite au maximum les conflits Git.</p>
-<pre><span class="file">delivergo-app/</span><code class="language-plaintext">delivergo-app/
-├── App.js                     # Providers (Auth, Cart) + RootNavigator
-├── app.json                   # Configuration Expo
-├── package.json
-├── .eslintrc.js  .prettierrc  .env.example                                (Amine)
-├── assets/                    # logo, icônes, images, polices
-├── src/
-│   ├── api/
-│   │   ├── client.js          # instance axios + intercepteur JWT         (Ali)
-│   │   └── endpoints.js       # constantes des routes /api/v1             (Ali)
-│   ├── config/
-│   │   └── firebase.js        # initializeApp, auth, db                   (Ali)
-│   ├── theme/                 # colors, typography, spacing, index        (Safwan)
-│   ├── components/            # AppButton, AppInput, AppCard, StatusBadge,
-│   │   │                      # EmptyState, Loader, ScreenHeader          (Safwan)
-│   │   └── DeliveryMap.js     # carte partagée                            (Hatim)
-│   ├── context/
-│   │   ├── AuthContext.js                                                 (Youssef)
-│   │   └── CartContext.js                                                 (Youssef)
-│   ├── navigation/
-│   │   ├── RootNavigator.js   # choix du navigateur selon le rôle         (Youssef)
-│   │   └── AuthStack.js                                                   (Youssef)
-│   ├── services/              # authService, shopService, productService,
-│   │                          # orderService, courierService, companyService
-│   ├── hooks/
-│   │   ├── useOrdersListener.js                                           (Ali)
-│   │   └── useLocationTracker.js                                          (Hatim)
-│   ├── utils/                 # constants (ROLES, ORDER_STATUS), formatPrice, validators
-│   └── features/
-│       ├── auth/screens/      # Login, Register, ForgotPassword, Onboarding
-│       ├── customer/          # screens/, components/, CustomerTabs.js    (Youssef)
-│       ├── shopOwner/         # screens/, components/, ShopOwnerTabs.js   (Safwan)
-│       ├── company/           # screens/, components/, CompanyTabs.js     (Ali)
-│       ├── courier/           # screens/, components/, CourierTabs.js     (Hatim)
-│       └── admin/             # screens/, components/, AdminTabs.js       (Amine)
-├── functions/                 # Backend — Cloud Functions                 (Ali)
-│   ├── index.js               # exports.api = onRequest(app)
-│   └── src/
-│       ├── app.js             # Express, cors, json, routers montés sur /v1
-│       ├── middlewares/       # verifyToken, requireRole, validate, errorHandler
-│       ├── routes/            # auth, shops, products, orders, companies, couriers, stats, admin
-│       ├── controllers/
-│       └── utils/             # orderStateMachine.js, response.js
-├── scripts/seed.js            # comptes et données de démo (5 rôles)      (Amine)
-├── firebase.json  firestore.rules  firestore.indexes.json
-└── docs/                      # cahier des charges, diagrammes, Postman</code></pre>
-
-<!-- =====================================================================
-     07 — API
-     ===================================================================== -->
-<h1 class="chapter"><span class="num">07</span>API unifiée REST /api/v1</h1>
-
-<h2>7.1 Pourquoi REST plutôt que GraphQL ?</h2>
-<table>
-  <tr><th style="width:22%">Critère</th><th>REST (retenu)</th><th>GraphQL</th></tr>
-  <tr><td>Courbe d'apprentissage</td><td>Déjà maîtrisé (HTTP, JSON, axios vus en TP)</td><td>Schéma, résolveurs, client dédié à apprendre</td></tr>
-  <tr><td>Intégration Firebase</td><td>Express sur Cloud Functions : natif et documenté</td><td>Serveur Apollo à héberger et configurer</td></tr>
-  <tr><td>Tests</td><td>Postman / navigateur, codes HTTP explicites</td><td>Outils spécifiques, erreurs renvoyées en 200</td></tr>
-  <tr><td>Contrôle des rôles</td><td>Un middleware <code>requireRole</code> par route</td><td>Contrôle par champ, plus complexe</td></tr>
-  <tr><td>Temps réel</td><td>Assuré par Firestore <code>onSnapshot</code></td><td>Subscriptions à mettre en place</td></tr>
-</table>
-<div class="callout ok"><span class="t">Décision</span>Une API <b>REST unique, versionnée (<code>/api/v1</code>)</b>, partagée par les cinq interfaces. Le même endpoint (ex. <code>GET /orders</code>) renvoie automatiquement les données filtrées selon le rôle de l'appelant : c'est ce qui rend l'API <b>unifiée</b>.</div>
-
-<h2>7.2 Conventions</h2>
 <div class="grid-2">
-  <div>
-    <ul>
-      <li><b>Base URL :</b> <code>https://&lt;region&gt;-&lt;project&gt;.cloudfunctions.net/api/v1</code><br>(émulateur : <code>http://&lt;IP-du-PC&gt;:5001/&lt;project&gt;/&lt;region&gt;/api/v1</code>) — la fonction s'appelle <code>api</code> et les routers sont montés sur <code>/v1</code></li>
-      <li><b>Format :</b> JSON, UTF-8, champs en <code>camelCase</code>, ressources au pluriel</li>
-      <li><b>Authentification :</b> <code>Authorization: Bearer &lt;Firebase ID token&gt;</code> sur toutes les routes</li>
-      <li><b>Pagination :</b> <code>?limit=20&amp;cursor=&lt;lastId&gt;</code></li>
-      <li><b>Dates :</b> ISO 8601 (UTC) · <b>Montants :</b> nombre en MAD</li>
+  <div class="callout ok"><span class="t">Toutes les interfaces parlent la même langue</span>
+    <ul class="small">
+      <li>Adresse unique : <code>/api/v1</code> (variable <code>EXPO_PUBLIC_API_URL</code>).</li>
+      <li>Chaque requête envoie le jeton Firebase de l'utilisateur.</li>
+      <li>Chaque route vérifie le rôle (un Courier ne peut pas appeler une route Admin).</li>
+      <li>Même format de réponse pour tous (voir ci-contre).</li>
     </ul>
   </div>
-  <div>
-<pre><span class="file">Format de réponse unique</span><code class="language-javascript">// Succès
+<pre><span class="file">Format de réponse commun</span><code class="language-javascript">// Succès
 { "success": true,
   "data": { "id": "DG-1042", "status": "READY" } }
 
 // Erreur
 { "success": false,
-  "error": { "code": "INVALID_TRANSITION",
-             "message": "Cannot move from PENDING to DELIVERED" } }</code></pre>
-  </div>
+  "error": { "code": "FORBIDDEN",
+             "message": "Only couriers can do this" } }</code></pre>
 </div>
 
-<h2>7.3 Catalogue des endpoints</h2>
+<h2 class="page-break">4.2 Parcours d'une commande à travers les 5 interfaces</h2>
+<p>Ce schéma montre comment les interfaces se connectent : chaque flèche pleine est un <b>appel à l'API</b>, chaque flèche pointillée est une <b>mise à jour reçue en temps réel</b>.</p>
+<figure>
+  <img src="diagrams/api-connexion.svg" alt="Parcours d'une commande">
+  <figcaption><b>Figure 2</b> — Une commande traverse les 5 interfaces grâce au backend partagé</figcaption>
+</figure>
 <table>
-  <tr><th style="width:11%">Méthode</th><th style="width:29%">Route</th><th style="width:18%">Rôle(s)</th><th>Description</th></tr>
-  <tr><td colspan="4" style="background:var(--primary-50);font-weight:700;color:var(--primary)">Auth & profil</td></tr>
-  <tr><td><span class="tag post">POST</span></td><td><code>/auth/profile</code></td><td>Tous</td><td>Crée le profil Firestore (rôle) après l'inscription Firebase Auth</td></tr>
-  <tr><td><span class="tag get">GET</span></td><td><code>/auth/me</code></td><td>Tous</td><td>Profil de l'utilisateur connecté (dont le rôle)</td></tr>
-  <tr><td><span class="tag put">PUT</span></td><td><code>/auth/me</code></td><td>Tous</td><td>Mise à jour du profil, enregistrement du <i>push token</i></td></tr>
-  <tr><td colspan="4" style="background:var(--primary-50);font-weight:700;color:var(--primary)">Shops & Products</td></tr>
-  <tr><td><span class="tag get">GET</span></td><td><code>/shops?category=&amp;q=</code></td><td>Tous</td><td>Liste des boutiques <b>validées</b> (recherche, filtre)</td></tr>
-  <tr><td><span class="tag get">GET</span></td><td><code>/shops/:id</code> · <code>/shops/:id/products</code></td><td>Tous</td><td>Détail d'une boutique et de ses produits</td></tr>
-  <tr><td><span class="tag get">GET</span></td><td><code>/shops/me</code></td><td>SHOP_OWNER</td><td>Boutique de l'utilisateur connecté</td></tr>
-  <tr><td><span class="tag post">POST</span> <span class="tag put">PUT</span></td><td><code>/shops</code> · <code>/shops/:id</code></td><td>SHOP_OWNER</td><td>Créer / modifier sa boutique (dont <code>isOpen</code>, <code>partnerCompanyId</code>)</td></tr>
-  <tr><td><span class="tag post">POST</span></td><td><code>/products</code></td><td>SHOP_OWNER</td><td>Ajouter un produit à sa boutique</td></tr>
-  <tr><td><span class="tag put">PUT</span> <span class="tag delete">DEL</span></td><td><code>/products/:id</code></td><td>SHOP_OWNER</td><td>Modifier / supprimer un de ses produits</td></tr>
-  <tr><td colspan="4" style="background:var(--primary-50);font-weight:700;color:var(--primary)">Orders</td></tr>
-  <tr><td><span class="tag post">POST</span></td><td><code>/orders</code></td><td>CUSTOMER</td><td>Créer une commande (transaction : prix calculés côté serveur + stock)</td></tr>
-  <tr><td><span class="tag get">GET</span></td><td><code>/orders?status=</code></td><td>Tous</td><td>Commandes <b>filtrées selon le rôle</b> : les siennes / celles de sa boutique / de sa société / ses livraisons / toutes (Admin)</td></tr>
-  <tr><td><span class="tag get">GET</span></td><td><code>/orders/:id</code></td><td>Acteurs de la commande</td><td>Détail d'une commande</td></tr>
-  <tr><td><span class="tag patch">PATCH</span></td><td><code>/orders/:id/status</code></td><td>Selon transition</td><td>Change le statut (contrôlé par la machine à états, § 4.1)</td></tr>
-  <tr><td><span class="tag patch">PATCH</span></td><td><code>/orders/:id/assign</code></td><td>COMPANY_ADMIN</td><td>Affecte un livreur : <code>{ courierId }</code></td></tr>
-  <tr><td><span class="tag patch">PATCH</span></td><td><code>/orders/:id/decline</code></td><td>COURIER</td><td>Refuse la course, retour à <code>READY</code></td></tr>
-  <tr><td><span class="tag post">POST</span></td><td><code>/orders/:id/review</code></td><td>CUSTOMER</td><td>Noter boutique et livreur (commande <code>DELIVERED</code>)</td></tr>
-  <tr><td colspan="4" style="background:var(--primary-50);font-weight:700;color:var(--primary)">Companies & Couriers</td></tr>
-  <tr><td><span class="tag get">GET</span></td><td><code>/companies</code></td><td>SHOP_OWNER</td><td>Sociétés de livraison disponibles (choix du partenaire)</td></tr>
-  <tr><td><span class="tag get">GET</span> <span class="tag put">PUT</span></td><td><code>/companies/me</code></td><td>COMPANY_ADMIN</td><td>Profil de sa société</td></tr>
-  <tr><td><span class="tag get">GET</span> <span class="tag post">POST</span></td><td><code>/companies/me/couriers</code></td><td>COMPANY_ADMIN</td><td>Lister (<code>?online=true</code>) / créer les livreurs de la société</td></tr>
-  <tr><td><span class="tag patch">PATCH</span></td><td><code>/couriers/:id</code></td><td>COMPANY_ADMIN</td><td>Activer / désactiver un livreur</td></tr>
-  <tr><td><span class="tag patch">PATCH</span></td><td><code>/couriers/me/availability</code></td><td>COURIER</td><td><code>{ isOnline: true }</code></td></tr>
-  <tr><td><span class="tag put">PUT</span></td><td><code>/couriers/me/location</code></td><td>COURIER</td><td><code>{ lat, lng, heading }</code> toutes les 10 s pendant une course</td></tr>
-  <tr><td><span class="tag get">GET</span></td><td><code>/couriers/me/earnings?period=week</code></td><td>COURIER</td><td>Gains et nombre de livraisons</td></tr>
-  <tr><td colspan="4" style="background:var(--primary-50);font-weight:700;color:var(--primary)">Admin</td></tr>
-  <tr><td><span class="tag get">GET</span></td><td><code>/admin/stats</code></td><td>ADMIN</td><td>Indicateurs globaux de la plateforme</td></tr>
-  <tr><td><span class="tag get">GET</span></td><td><code>/admin/approvals</code></td><td>ADMIN</td><td>Boutiques et sociétés en attente de validation</td></tr>
-  <tr><td><span class="tag patch">PATCH</span></td><td><code>/admin/shops/:id/approval</code> · <code>/admin/companies/:id/approval</code></td><td>ADMIN</td><td><code>{ approved, reason }</code> : valide ou refuse</td></tr>
-  <tr><td><span class="tag get">GET</span> <span class="tag patch">PATCH</span></td><td><code>/admin/users</code> · <code>/admin/users/:id</code></td><td>ADMIN</td><td>Rechercher (<code>?q=&amp;role=</code>), suspendre / réactiver un compte</td></tr>
-  <tr><td><span class="tag get">GET</span> <span class="tag post">POST</span> <span class="tag delete">DEL</span></td><td><code>/admin/categories</code></td><td>ADMIN</td><td>Gérer les catégories de boutiques</td></tr>
-  <tr><td colspan="4" style="background:var(--primary-50);font-weight:700;color:var(--primary)">Statistiques</td></tr>
-  <tr><td><span class="tag get">GET</span></td><td><code>/stats/shop</code> · <code>/stats/company</code></td><td>SHOP_OWNER · COMPANY_ADMIN</td><td>Indicateurs du tableau de bord</td></tr>
+  <tr><th style="width:16%">Statut</th><th>Signification</th><th style="width:26%">Qui le déclenche</th></tr>
+  <tr><td><code>PENDING</code></td><td>Commande envoyée, en attente du commerçant</td><td>Customer (Youssef)</td></tr>
+  <tr><td><code>ACCEPTED</code> → <code>READY</code></td><td>Acceptée, préparée, prête à être récupérée</td><td>Shop Owner (Safwan)</td></tr>
+  <tr><td><code>ASSIGNED</code></td><td>Un livreur a été choisi</td><td>Delivery Company (Ali)</td></tr>
+  <tr><td><code>PICKED_UP</code> → <code>DELIVERED</code></td><td>Colis récupéré, en route, puis livré</td><td>Courier (Hatim)</td></tr>
+  <tr><td><code>CANCELLED</code></td><td>Annulée (par le client avant acceptation, ou par l'admin en cas de litige)</td><td>Customer · Admin (Amine)</td></tr>
 </table>
 
-<h2>7.4 Codes de réponse</h2>
+<h2>4.3 Données partagées</h2>
+<p>Une seule base Firestore. Chaque membre est responsable de ses collections ; la collection <code>orders</code> est commune et sa structure est fixée dès le départ : personne ne la modifie sans prévenir l'équipe.</p>
 <table>
-  <tr><th style="width:10%">HTTP</th><th style="width:34%">Code métier</th><th>Signification</th></tr>
-  <tr><td>200 / 201</td><td>—</td><td>Succès / ressource créée</td></tr>
-  <tr><td>400</td><td><code>VALIDATION_ERROR</code></td><td>Corps de requête invalide (champ manquant, prix négatif…)</td></tr>
-  <tr><td>401</td><td><code>UNAUTHENTICATED</code></td><td>Jeton absent, expiré ou invalide</td></tr>
-  <tr><td>403</td><td><code>FORBIDDEN</code></td><td>Rôle non autorisé ou ressource appartenant à un autre utilisateur</td></tr>
-  <tr><td>404</td><td><code>NOT_FOUND</code></td><td>Ressource introuvable</td></tr>
-  <tr><td>409</td><td><code>INVALID_TRANSITION</code> · <code>OUT_OF_STOCK</code> · <code>COURIER_BUSY</code></td><td>Conflit avec l'état actuel des données</td></tr>
-  <tr><td>500</td><td><code>INTERNAL_ERROR</code></td><td>Erreur inattendue (journalisée côté serveur)</td></tr>
+  <tr><th style="width:22%">Collection</th><th style="width:20%">Responsable</th><th>Contenu</th></tr>
+  <tr><td><code>users</code></td><td>Youssef</td><td>nom, e-mail, téléphone, rôle, adresses</td></tr>
+  <tr><td><code>orders</code> <span class="tag">commune</span></td><td>Ali (structure)</td><td>client, boutique, société, livreur, produits, total, statut, historique</td></tr>
+  <tr><td><code>shops</code> · <code>products</code></td><td>Safwan</td><td>boutiques, produits, prix, stock, photos</td></tr>
+  <tr><td><code>companies</code> · <code>couriers</code></td><td>Ali</td><td>sociétés de livraison, livreurs, disponibilité</td></tr>
+  <tr><td><code>courierLocations</code></td><td>Hatim</td><td>position GPS de chaque livreur</td></tr>
+  <tr><td><code>reviews</code></td><td>Youssef</td><td>notes de la boutique et du livreur</td></tr>
+  <tr><td><code>categories</code></td><td>Amine</td><td>catégories de boutiques</td></tr>
 </table>
 
-<h2 class="page-break">7.5 Exemple d'implémentation côté backend</h2>
-<pre><span class="file">functions/src/routes/orders.js</span><code class="language-javascript">const express = require('express');
-const verifyToken = require('../middlewares/verifyToken');
-const requireRole = require('../middlewares/requireRole');
-const orderController = require('../controllers/orderController');
+<!-- ============================ 05 UI/UX ============================ -->
+<h1 class="chapter"><span class="num">05</span>UI/UX unifiée et logos</h1>
+<p>Les cinq interfaces doivent donner l'impression d'<b>une seule application</b>. Tout le monde utilise les mêmes logos, les mêmes couleurs et les mêmes composants. Les maquettes Figma de Safwan sont la référence.</p>
 
-const router = express.Router();
+<h2>5.1 Logos</h2>
+<div class="grid-2" style="align-items:center">
+  <div class="card" style="text-align:center"><img src="assets/delivergo-logo.png" style="max-width:100%;max-height:28mm"><p class="small" style="text-align:center;margin-top:2mm">Logo DeliverGo — écran de démarrage, connexion, en-têtes</p></div>
+  <div class="card" style="text-align:center;display:flex;gap:6mm;align-items:center;justify-content:center">
+    <img src="assets/delivergo-icon.svg" style="height:26mm">
+    <div style="text-align:left"><b>Icône de l'application</b><p class="small">Icône sur le téléphone (<code>assets/icon.png</code>) et écran de démarrage (<code>splash</code>).</p></div>
+  </div>
+</div>
+<div class="card" style="text-align:center"><img src="assets/emsi-logo.png" style="max-height:15mm"><p class="small" style="text-align:center;margin-top:1.5mm">Logo EMSI — documents du projet et présentation de soutenance (pas dans l'application)</p></div>
 
-router.use(verifyToken);
-
-router.post('/', requireRole('CUSTOMER'), orderController.createOrder);
-router.get('/', orderController.listOrders);
-router.get('/:id', orderController.getOrder);
-router.patch('/:id/status', orderController.updateStatus);
-router.patch('/:id/assign', requireRole('COMPANY_ADMIN'), orderController.assignCourier);
-router.patch('/:id/decline', requireRole('COURIER'), orderController.declineDelivery);
-
-module.exports = router;</code></pre>
-
-<pre><span class="file">functions/src/middlewares/verifyToken.js</span><code class="language-javascript">const { getAuth } = require('firebase-admin/auth');
-const { getFirestore } = require('firebase-admin/firestore');
-const { sendError } = require('../utils/response');
-
-async function verifyToken(req, res, next) {
-  const header = req.headers.authorization || '';
-  const token = header.startsWith('Bearer ') ? header.slice(7) : null;
-
-  if (!token) {
-    return sendError(res, 401, 'UNAUTHENTICATED', 'Missing token');
-  }
-
-  try {
-    const decoded = await getAuth().verifyIdToken(token);
-    const snapshot = await getFirestore().collection('users').doc(decoded.uid).get();
-    req.user = { uid: decoded.uid, ...snapshot.data() };
-    return next();
-  } catch (error) {
-    return sendError(res, 401, 'UNAUTHENTICATED', 'Invalid or expired token');
-  }
-}
-
-module.exports = verifyToken;</code></pre>
-
-<h2>7.6 Modèle de données Firestore</h2>
-<table>
-  <tr><th style="width:20%">Collection</th><th style="width:18%">Clé du document</th><th>Contenu principal</th></tr>
-  <tr><td><code>users</code></td><td>uid Firebase</td><td>fullName, email, phone, role, isActive, avatarUrl, addresses[], pushToken</td></tr>
-  <tr><td><code>shops</code></td><td>auto-id</td><td>ownerId, name, category, imageUrl, address, isOpen, isApproved, rating, partnerCompanyId</td></tr>
-  <tr><td><code>products</code></td><td>auto-id</td><td>shopId, name, description, price, imageUrl, stock, isAvailable</td></tr>
-  <tr><td><code>orders</code></td><td>auto-id</td><td>customerId, shopId, companyId, courierId, items[], total, status, statusHistory[], deliveryAddress + champs dénormalisés <code>shopOwnerId</code>, <code>companyAdminId</code> (utilisés par les règles de lecture)</td></tr>
-  <tr><td><code>companies</code></td><td>auto-id</td><td>adminId, name, zones[], baseFee, phone, isApproved</td></tr>
-  <tr><td><code>couriers</code></td><td>uid Firebase</td><td>companyId, vehicle, isOnline, isActive, currentOrderId</td></tr>
-  <tr><td><code>courierLocations</code></td><td>uid du livreur</td><td>lat, lng, heading, updatedAt (écrit uniquement par l'API)</td></tr>
-  <tr><td><code>categories</code></td><td>auto-id</td><td>name, icon, order (gérées par l'Admin)</td></tr>
-  <tr><td><code>reviews</code></td><td>orderId</td><td>customerId, shopRating, courierRating, comment</td></tr>
-</table>
-
-<pre><span class="file">firestore.rules (extrait)</span><code class="language-javascript">rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    // Toutes les écritures passent par l'API (Admin SDK) : aucune écriture client.
-    // Le rôle est aussi copié dans un custom claim du jeton (setCustomUserClaims).
-    match /{document=**} {
-      allow write: if false;
-    }
-    match /orders/{orderId} {
-      allow read: if request.auth != null && (request.auth.token.role == 'ADMIN' || request.auth.uid in [
-        resource.data.customerId, resource.data.shopOwnerId,
-        resource.data.companyAdminId, resource.data.courierId
-      ]);
-    }
-    match /courierLocations/{courierId} {
-      allow read: if request.auth != null;
-    }
-  }
-}</code></pre>
-
-<!-- =====================================================================
-     08 — DESIGN SYSTEM
-     ===================================================================== -->
-<h1 class="chapter"><span class="num">08</span>Design System UI/UX unifié</h1>
-<p>Les cinq interfaces partagent <b>un seul Design System</b>, conçu dans Figma par le Lead UI/UX et implémenté dans <code>src/theme</code> et <code>src/components</code>. Chaque interface ne se distingue que par une <b>couleur d'accent de rôle</b>, utilisée avec parcimonie (bouton principal, badge, onglet actif). Toute valeur visuelle (couleur, taille, marge) doit venir du thème : <b>aucune couleur codée en dur dans un écran</b>.</p>
-
-<h2>8.1 Palette</h2>
+<h2>5.2 Couleurs</h2>
+<p class="small">La palette est tirée du logo DeliverGo. Elle est définie une seule fois dans <code>src/theme/colors.js</code> : aucune couleur n'est écrite directement dans un écran.</p>
 <div class="swatches">
   <div class="sw"><div class="c" style="background:#1E3A8A"></div><div class="i"><b>primary</b>#1E3A8A</div></div>
+  <div class="sw"><div class="c" style="background:#2563EB"></div><div class="i"><b>primaryBright</b>#2563EB</div></div>
   <div class="sw"><div class="c" style="background:#F97316"></div><div class="i"><b>accent</b>#F97316</div></div>
   <div class="sw"><div class="c" style="background:#0F172A"></div><div class="i"><b>text</b>#0F172A</div></div>
   <div class="sw"><div class="c" style="background:#64748B"></div><div class="i"><b>textMuted</b>#64748B</div></div>
   <div class="sw"><div class="c" style="background:#F8FAFC;border-bottom:1px solid #E2E8F0"></div><div class="i"><b>background</b>#F8FAFC</div></div>
-  <div class="sw"><div class="c" style="background:#E2E8F0"></div><div class="i"><b>border</b>#E2E8F0</div></div>
-  <div class="sw"><div class="c" style="background:#16A34A"></div><div class="i"><b>success</b>#16A34A</div></div>
-  <div class="sw"><div class="c" style="background:#F59E0B"></div><div class="i"><b>warning</b>#F59E0B</div></div>
-  <div class="sw"><div class="c" style="background:#DC2626"></div><div class="i"><b>danger</b>#DC2626</div></div>
-  <div class="sw"><div class="c" style="background:#2563EB"></div><div class="i"><b>primaryBright</b>#2563EB</div></div>
-  <div class="sw"><div class="c" style="background:#FFFFFF;border-bottom:1px solid #E2E8F0"></div><div class="i"><b>surface</b>#FFFFFF</div></div>
-  <div class="sw"><div class="c" style="background:#EFF4FF;border-bottom:1px solid #E2E8F0"></div><div class="i"><b>primaryLight</b>#EFF4FF</div></div>
 </div>
-<h4>Couleurs d'accent par rôle</h4>
+<p class="small"><b>Couleur de chaque interface</b> (utilisée seulement pour le bouton principal et l'onglet actif) :</p>
 <div class="swatches" style="grid-template-columns:repeat(5,1fr)">
-  <div class="sw"><div class="c" style="background:#F97316"></div><div class="i"><b>Customer</b>#F97316 · Youssef</div></div>
-  <div class="sw"><div class="c" style="background:#0D9488"></div><div class="i"><b>Shop Owner</b>#0D9488 · Safwan</div></div>
-  <div class="sw"><div class="c" style="background:#4F46E5"></div><div class="i"><b>Delivery Company</b>#4F46E5 · Ali</div></div>
-  <div class="sw"><div class="c" style="background:#16A34A"></div><div class="i"><b>Courier</b>#16A34A · Hatim</div></div>
-  <div class="sw"><div class="c" style="background:#DB2777"></div><div class="i"><b>Admin</b>#DB2777 · Amine</div></div>
+  <div class="sw"><div class="c" style="background:#F97316"></div><div class="i"><b>Customer</b>Youssef</div></div>
+  <div class="sw"><div class="c" style="background:#0D9488"></div><div class="i"><b>Shop Owner</b>Safwan</div></div>
+  <div class="sw"><div class="c" style="background:#4F46E5"></div><div class="i"><b>Delivery Company</b>Ali</div></div>
+  <div class="sw"><div class="c" style="background:#16A34A"></div><div class="i"><b>Courier</b>Hatim</div></div>
+  <div class="sw"><div class="c" style="background:#DB2777"></div><div class="i"><b>Admin</b>Amine</div></div>
 </div>
-<p class="small">La palette est tirée du <b>logo officiel DeliverGo</b> : bleu nuit <code>#1E3A8A</code> et bleu <code>#2563EB</code> (dégradé de l'icône), orange <code>#F97316</code>. L'icône de l'application (<code>assets/icon.png</code>) et l'écran de démarrage reprennent ce dégradé.</p>
 
-<h2>8.2 Typographie et espacements</h2>
+<h2 class="page-break">5.3 Typographie et composants communs</h2>
 <div class="grid-2">
   <table>
-    <tr><th>Token</th><th class="c">Taille</th><th class="c">Graisse</th><th>Usage</th></tr>
-    <tr><td><code>h1</code></td><td class="c">28</td><td class="c">800</td><td>Titre d'écran principal</td></tr>
-    <tr><td><code>h2</code></td><td class="c">22</td><td class="c">700</td><td>Titre de section</td></tr>
-    <tr><td><code>h3</code></td><td class="c">18</td><td class="c">700</td><td>Titre de carte</td></tr>
-    <tr><td><code>body</code></td><td class="c">15</td><td class="c">400</td><td>Texte courant</td></tr>
-    <tr><td><code>caption</code></td><td class="c">12</td><td class="c">500</td><td>Métadonnées, badges</td></tr>
+    <tr><th>Style</th><th class="c">Taille</th><th>Usage</th></tr>
+    <tr><td><code>h1</code></td><td class="c">28 · gras</td><td>Titre d'écran</td></tr>
+    <tr><td><code>h2</code></td><td class="c">22 · gras</td><td>Titre de section</td></tr>
+    <tr><td><code>body</code></td><td class="c">15</td><td>Texte courant</td></tr>
+    <tr><td><code>caption</code></td><td class="c">12</td><td>Détails, badges</td></tr>
   </table>
-  <table>
-    <tr><th>Token</th><th class="c">Valeur</th><th>Usage</th></tr>
-    <tr><td><code>spacing.xs</code></td><td class="c">4</td><td>Icône ↔ texte</td></tr>
-    <tr><td><code>spacing.sm</code></td><td class="c">8</td><td>Éléments d'une carte</td></tr>
-    <tr><td><code>spacing.md</code></td><td class="c">16</td><td>Marge d'écran, entre cartes</td></tr>
-    <tr><td><code>spacing.lg</code></td><td class="c">24</td><td>Entre sections</td></tr>
-    <tr><td><code>radius.md</code></td><td class="c">12</td><td>Cartes, boutons, champs</td></tr>
-  </table>
+  <div class="small"><p>Police <b>Inter</b> (ou police du système). Icônes <b>Ionicons</b> (<code>@expo/vector-icons</code>). Marges de 16, coins arrondis de 12, boutons de 48 de hauteur.</p></div>
 </div>
-<p class="small">Police : <b>Inter</b> (chargée via <code>expo-font</code>), police système en repli. Icônes : <b>Ionicons</b> via <code>@expo/vector-icons</code>, style <i>outline</i>, taille 22–24.</p>
-
-<h2>8.3 Bibliothèque de composants partagés</h2>
 <table>
-  <tr><th style="width:18%">Composant</th><th style="width:38%">Props principales</th><th>Règle d'usage</th></tr>
-  <tr><td><code>AppButton</code></td><td>title, onPress, variant (<i>primary | secondary | outline | danger</i>), loading, disabled</td><td>Un seul bouton <i>primary</i> par écran ; hauteur 48 ; état <i>loading</i> pendant les appels API.</td></tr>
-  <tr><td><code>AppInput</code></td><td>label, value, onChangeText, error, secureTextEntry, keyboardType</td><td>Libellé toujours visible au-dessus du champ ; message d'erreur en rouge sous le champ.</td></tr>
-  <tr><td><code>AppCard</code></td><td>children, onPress, style</td><td>Fond blanc, rayon 12, ombre légère, marge 16.</td></tr>
-  <tr><td><code>StatusBadge</code></td><td>status</td><td>Couleur et libellé du statut de commande, identiques dans les 5 interfaces.</td></tr>
-  <tr><td><code>ScreenHeader</code></td><td>title, subtitle, onBack, rightAction</td><td>En-tête standard de chaque écran.</td></tr>
-  <tr><td><code>EmptyState</code></td><td>icon, title, message, actionLabel, onAction</td><td>Obligatoire pour toute liste vide (ex. « No orders yet »).</td></tr>
-  <tr><td><code>Loader</code></td><td>fullScreen</td><td><code>ActivityIndicator</code> à la couleur primaire.</td></tr>
-  <tr><td><code>DeliveryMap</code></td><td>pickup, dropoff, courierLocation</td><td>Carte unique pour Customer, Company et Courier.</td></tr>
+  <tr><th style="width:22%">Composant</th><th>Règle (le même dans les 5 interfaces)</th></tr>
+  <tr><td><code>AppButton</code></td><td>Bouton principal, secondaire ou contour ; un seul bouton principal par écran ; indicateur de chargement pendant les appels API.</td></tr>
+  <tr><td><code>AppInput</code></td><td>Champ avec titre au-dessus et message d'erreur en rouge en dessous.</td></tr>
+  <tr><td><code>AppCard</code></td><td>Carte blanche, coins arrondis, ombre légère.</td></tr>
+  <tr><td><code>StatusBadge</code></td><td>Statut d'une commande : même couleur et même texte partout.</td></tr>
+  <tr><td><code>EmptyState</code> · <code>Loader</code></td><td>Affichés quand une liste est vide ou pendant un chargement.</td></tr>
+  <tr><td><code>DeliveryMap</code></td><td>La même carte pour Customer, Delivery Company et Courier.</td></tr>
 </table>
 
-<h2>8.4 Règles d'expérience utilisateur</h2>
+<h2>5.4 Règles d'expérience utilisateur</h2>
 <div class="grid-2">
-  <div class="card"><h4>Cohérence</h4><ul class="small"><li>Barre d'onglets en bas, 4 onglets maximum, même icône « Profile » partout.</li><li>Même <code>StatusBadge</code> et mêmes libellés de statut dans toutes les interfaces.</li><li>Mêmes formulations : « Sign in », « Save », « Cancel », « Try again ».</li></ul></div>
-  <div class="card"><h4>États de chaque écran</h4><ul class="small"><li><b>Loading</b> : <code>Loader</code> ou squelette.</li><li><b>Empty</b> : <code>EmptyState</code> avec une action.</li><li><b>Error</b> : message clair + bouton « Try again ».</li><li><b>Success</b> : retour visuel (toast, changement de badge).</li></ul></div>
-  <div class="card"><h4>Ergonomie mobile</h4><ul class="small"><li>Zones tactiles ≥ 44 pt, action principale dans la moitié basse.</li><li><code>KeyboardAvoidingView</code> sur les formulaires.</li><li>Confirmation avant toute action destructrice (refuser, supprimer, annuler).</li></ul></div>
-  <div class="card"><h4>Accessibilité</h4><ul class="small"><li>Contraste ≥ 4.5:1 ; jamais d'information portée par la couleur seule (badge = couleur + texte).</li><li><code>accessibilityLabel</code> sur chaque bouton-icône.</li><li>Respect de la taille de police système.</li></ul></div>
-</div>
-
-<!-- =====================================================================
-     09 — QUALITÉ DE CODE
-     ===================================================================== -->
-<h1 class="chapter"><span class="num">09</span>Qualité de code et conventions JavaScript</h1>
-
-<div class="callout accent"><span class="t">Niveau attendu : celui des TP du module</span>
-Le code doit rester au niveau et dans le style des travaux pratiques réalisés en classe avec l'encadrante : <b>composants fonctionnels</b>, <i>hooks</i> (<code>useState</code>, <code>useEffect</code>, <code>useContext</code>), <b>React Navigation</b>, <code>FlatList</code>, <code>StyleSheet.create</code> en bas de fichier, <b>Context API</b>, <b>AsyncStorage</b> et appels HTTP. Pas de TypeScript, pas de Redux, pas de bibliothèque non vue en cours sans accord du Tech Lead. Avant de démarrer, chaque membre relit les TP du module pour reprendre les mêmes structures de fichiers et conventions.</div>
-
-<h2>9.1 Conventions de nommage</h2>
-<table>
-  <tr><th style="width:30%">Élément</th><th style="width:30%">Convention</th><th>Exemple</th></tr>
-  <tr><td>Composant, écran, navigateur</td><td>PascalCase, fichier <code>.js</code> du même nom</td><td><code>OrderTrackingScreen.js</code>, <code>AppButton.js</code></td></tr>
-  <tr><td>Variable, fonction, hook</td><td>camelCase ; hooks préfixés <code>use</code></td><td><code>cartItems</code>, <code>formatPrice()</code>, <code>useLocationTracker</code></td></tr>
-  <tr><td>Service</td><td>camelCase + suffixe <code>Service</code></td><td><code>orderService.createOrder()</code></td></tr>
-  <tr><td>Constante</td><td>UPPER_SNAKE_CASE</td><td><code>ORDER_STATUS.IN_TRANSIT</code></td></tr>
-  <tr><td>Gestionnaire d'événement</td><td>préfixe <code>handle</code></td><td><code>handleAcceptOrder</code></td></tr>
-  <tr><td>Booléen</td><td>préfixe <code>is</code> / <code>has</code></td><td><code>isLoading</code>, <code>hasError</code></td></tr>
-</table>
-
-<h2>9.2 Règles de qualité</h2>
-<div class="grid-2">
-  <ul>
-    <li>Un composant par fichier, <code>export default</code>.</li>
-    <li>Fichiers &lt; 200 lignes : au-delà, extraire des sous-composants dans <code>features/&lt;role&gt;/components</code>.</li>
-    <li>Styles via <code>StyleSheet.create</code> et tokens du thème ; pas de styles en ligne sauf cas trivial.</li>
-    <li>Chaque appel asynchrone dans un <code>try / catch / finally</code> avec gestion de <code>isLoading</code>.</li>
+  <ul class="small">
+    <li>Barre d'onglets en bas, 4 onglets maximum, onglet <b>Profile</b> identique partout.</li>
+    <li>Mêmes mots dans toute l'app : « Sign in », « Save », « Cancel », « Try again ».</li>
+    <li>Chaque écran gère 3 cas : chargement, liste vide, erreur avec « Try again ».</li>
   </ul>
-  <ul>
-    <li>Pas de <code>console.log</code> dans le code fusionné ; pas de code commenté mort.</li>
-    <li>Aucune clé ni URL en dur : variables <code>EXPO_PUBLIC_*</code> dans <code>.env</code> (non versionné, modèle <code>.env.example</code>).</li>
-    <li><code>keyExtractor</code> obligatoire sur chaque <code>FlatList</code>.</li>
-    <li><code>npm run lint</code> et <code>npm run format</code> exécutés avant chaque commit.</li>
+  <ul class="small">
+    <li>Boutons faciles à toucher (44 pt minimum), action principale en bas de l'écran.</li>
+    <li>Confirmation avant une action qui supprime ou refuse.</li>
+    <li>Texte lisible : bon contraste, jamais une information donnée par la couleur seule.</li>
   </ul>
 </div>
 
-<h2>9.3 Code de référence</h2>
-<p>Les extraits suivants servent de <b>modèle</b> : chaque membre écrit ses fichiers dans le même style.</p>
 
-<pre><span class="file">src/theme/colors.js</span><code class="language-javascript">const colors = {
-  primary: '#1E3A8A',
-  primaryBright: '#2563EB',
-  primaryLight: '#EFF4FF',
-  accent: '#F97316',
-  text: '#0F172A',
-  textMuted: '#64748B',
-  background: '#F8FAFC',
-  surface: '#FFFFFF',
-  border: '#E2E8F0',
-  success: '#16A34A',
-  warning: '#F59E0B',
-  danger: '#DC2626',
-  roles: {
-    CUSTOMER: '#F97316',
-    SHOP_OWNER: '#0D9488',
-    COMPANY_ADMIN: '#4F46E5',
-    COURIER: '#16A34A',
-    ADMIN: '#DB2777',
-  },
-};
 
-export default colors;</code></pre>
-
-<pre><span class="file">src/components/AppButton.js</span><code class="language-javascript">import React from 'react';
-import { TouchableOpacity, Text, ActivityIndicator, StyleSheet } from 'react-native';
-import { colors, spacing, typography } from '../theme';
-
-export default function AppButton({ title, onPress, variant = 'primary', loading = false, disabled = false }) {
-  const isDisabled = disabled || loading;
-
-  return (
-    &lt;TouchableOpacity
-      style={[styles.button, styles[variant], isDisabled &amp;&amp; styles.disabled]}
-      onPress={onPress}
-      disabled={isDisabled}
-      accessibilityRole="button"
-    &gt;
-      {loading ? (
-        &lt;ActivityIndicator color={colors.surface} /&gt;
-      ) : (
-        &lt;Text style={[styles.text, variant === 'outline' &amp;&amp; styles.outlineText]}&gt;{title}&lt;/Text&gt;
-      )}
-    &lt;/TouchableOpacity&gt;
-  );
-}
-
-const styles = StyleSheet.create({
-  button: {
-    height: 48,
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: spacing.md,
-  },
-  primary: { backgroundColor: colors.primary },
-  secondary: { backgroundColor: colors.accent },
-  danger: { backgroundColor: colors.danger },
-  outline: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.primary },
-  disabled: { opacity: 0.5 },
-  text: { ...typography.button, color: colors.surface },
-  outlineText: { color: colors.primary },
-});</code></pre>
-
-<pre><span class="file">src/api/client.js</span><code class="language-javascript">import axios from 'axios';
-import { auth } from '../config/firebase';
-
-const client = axios.create({
-  baseURL: process.env.EXPO_PUBLIC_API_URL,
-  timeout: 10000,
-});
-
-// Ajoute automatiquement le jeton Firebase à chaque requête
-client.interceptors.request.use(async (config) =&gt; {
-  const currentUser = auth.currentUser;
-  if (currentUser) {
-    const token = await currentUser.getIdToken();
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-  return config;
-});
-
-// Renvoie directement "data" ou un message d'erreur lisible
-client.interceptors.response.use(
-  (response) =&gt; response.data.data,
-  (error) =&gt; {
-    const message = error.response?.data?.error?.message || 'Network error, please try again.';
-    return Promise.reject(new Error(message));
-  }
-);
-
-export default client;</code></pre>
-
-<pre><span class="file">src/services/orderService.js</span><code class="language-javascript">import client from '../api/client';
-
-const orderService = {
-  createOrder: (order) =&gt; client.post('/orders', order),
-  getOrders: (status) =&gt; client.get('/orders', { params: { status } }),
-  getOrderById: (orderId) =&gt; client.get(`/orders/${orderId}`),
-  updateStatus: (orderId, status) =&gt; client.patch(`/orders/${orderId}/status`, { status }),
-  assignCourier: (orderId, courierId) =&gt; client.patch(`/orders/${orderId}/assign`, { courierId }),
-};
-
-export default orderService;</code></pre>
-
-<pre><span class="file">src/features/shopOwner/screens/IncomingOrdersScreen.js</span><code class="language-javascript">import React, { useEffect, useState } from 'react';
-import { View, FlatList, Alert, StyleSheet } from 'react-native';
-import ScreenHeader from '../../../components/ScreenHeader';
-import EmptyState from '../../../components/EmptyState';
-import Loader from '../../../components/Loader';
-import OrderCard from '../components/OrderCard';
-import orderService from '../../../services/orderService';
-import { ORDER_STATUS } from '../../../utils/constants';
-import { colors, spacing } from '../../../theme';
-
-export default function IncomingOrdersScreen({ navigation }) {
-  const [orders, setOrders] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
-
-  const loadOrders = async () =&gt; {
-    try {
-      const data = await orderService.getOrders(ORDER_STATUS.PENDING);
-      setOrders(data);
-    } catch (error) {
-      Alert.alert('Error', error.message);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  useEffect(() =&gt; {
-    loadOrders();
-  }, []);
-
-  const handleAccept = async (orderId) =&gt; {
-    try {
-      await orderService.updateStatus(orderId, ORDER_STATUS.ACCEPTED);
-      setOrders((current) =&gt; current.filter((order) =&gt; order.id !== orderId));
-    } catch (error) {
-      Alert.alert('Error', error.message);
-    }
-  };
-
-  if (isLoading) {
-    return &lt;Loader fullScreen /&gt;;
-  }
-
-  return (
-    &lt;View style={styles.container}&gt;
-      &lt;ScreenHeader title="Incoming orders" /&gt;
-      &lt;FlatList
-        data={orders}
-        keyExtractor={(item) =&gt; item.id}
-        renderItem={({ item }) =&gt; (
-          &lt;OrderCard
-            order={item}
-            onAccept={() =&gt; handleAccept(item.id)}
-            onPress={() =&gt; navigation.navigate('OrderDetails', { orderId: item.id })}
-          /&gt;
-        )}
-        ListEmptyComponent={&lt;EmptyState title="No new orders" message="New orders will appear here." /&gt;}
-        contentContainerStyle={styles.list}
-        onRefresh={loadOrders}
-        refreshing={isLoading}
-      /&gt;
-    &lt;/View&gt;
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.background,
-  },
-  list: {
-    padding: spacing.md,
-  },
-});</code></pre>
-
-<!-- =====================================================================
-     10 — GIT
-     ===================================================================== -->
-<h1 class="chapter"><span class="num">10</span>Workflow Git et GitHub</h1>
-
-<h2>10.1 Stratégie de branches</h2>
-<p>Le dépôt <code>lagmouchyoussef/delivergo-app</code> suit un <b>Git Flow simplifié</b>. <code>main</code> ne contient que des versions stables et démontrables ; <code>develop</code> est la branche d'intégration ; <b>chaque membre travaille sur sa propre branche</b> créée depuis <code>develop</code>.</p>
-
-<svg class="gitgraph" viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif" font-size="11">
-  <g font-weight="700">
-    <text x="0" y="34" fill="#0F172A">main</text>
-    <text x="0" y="84" fill="#1E3A8A">develop</text>
-    <text x="0" y="134" fill="#EA580C">feature/customer-interface</text>
-    <text x="0" y="174" fill="#0D9488">feature/shop-owner-interface</text>
-    <text x="0" y="214" fill="#4F46E5">feature/delivery-company-interface</text>
-    <text x="0" y="254" fill="#16A34A">feature/courier-interface</text>
-    <text x="0" y="294" fill="#DB2777">feature/admin-interface</text>
-  </g>
-  <g fill="#64748B" font-size="9">
-    <text x="0" y="147">Youssef</text>
-    <text x="0" y="187">Safwan</text>
-    <text x="0" y="227">Ali</text>
-    <text x="0" y="267">Hatim</text>
-    <text x="0" y="307">Amine</text>
-  </g>
-  <g stroke-width="3" fill="none">
-    <line x1="230" y1="30" x2="750" y2="30" stroke="#0F172A"/>
-    <line x1="250" y1="80" x2="750" y2="80" stroke="#1E3A8A"/>
-    <path d="M250 80 C270 80 270 130 290 130 L560 130 C580 130 580 80 600 80" stroke="#F97316"/>
-    <path d="M250 80 C275 80 275 170 300 170 L585 170 C605 170 605 80 625 80" stroke="#0D9488"/>
-    <path d="M250 80 C280 80 280 210 310 210 L610 210 C630 210 630 80 650 80" stroke="#4F46E5"/>
-    <path d="M250 80 C285 80 285 250 320 250 L635 250 C655 250 655 80 675 80" stroke="#16A34A"/>
-    <path d="M250 80 C290 80 290 290 330 290 L655 290 C672 290 672 80 685 80" stroke="#DB2777"/>
-    <path d="M230 30 C240 30 240 80 250 80" stroke="#1E3A8A"/>
-    <path d="M700 80 C710 80 710 30 720 30" stroke="#1E3A8A"/>
-  </g>
-  <g stroke="#fff" stroke-width="2">
-    <circle cx="230" cy="30" r="7" fill="#0F172A"/><circle cx="720" cy="30" r="7" fill="#0F172A"/>
-    <circle cx="250" cy="80" r="7" fill="#1E3A8A"/><circle cx="600" cy="80" r="6" fill="#1E3A8A"/><circle cx="625" cy="80" r="6" fill="#1E3A8A"/><circle cx="650" cy="80" r="6" fill="#1E3A8A"/><circle cx="675" cy="80" r="6" fill="#1E3A8A"/><circle cx="685" cy="80" r="6" fill="#1E3A8A"/><circle cx="700" cy="80" r="7" fill="#1E3A8A"/>
-    <circle cx="340" cy="130" r="6" fill="#F97316"/><circle cx="420" cy="130" r="6" fill="#F97316"/><circle cx="500" cy="130" r="6" fill="#F97316"/>
-    <circle cx="360" cy="170" r="6" fill="#0D9488"/><circle cx="450" cy="170" r="6" fill="#0D9488"/><circle cx="530" cy="170" r="6" fill="#0D9488"/>
-    <circle cx="350" cy="210" r="6" fill="#4F46E5"/><circle cx="430" cy="210" r="6" fill="#4F46E5"/><circle cx="520" cy="210" r="6" fill="#4F46E5"/>
-    <circle cx="370" cy="250" r="6" fill="#16A34A"/><circle cx="460" cy="250" r="6" fill="#16A34A"/><circle cx="560" cy="250" r="6" fill="#16A34A"/>
-    <circle cx="380" cy="290" r="6" fill="#DB2777"/><circle cx="480" cy="290" r="6" fill="#DB2777"/><circle cx="580" cy="290" r="6" fill="#DB2777"/>
-  </g>
-  <g font-size="9.5" fill="#334155">
-    <text x="205" y="16">v0.1 · init</text>
-    <text x="690" y="16">v1.0 · release</text>
-    <text x="540" y="104">Pull Requests + revue</text>
-  </g>
-</svg>
-<p class="small" style="text-align:center;font-style:italic">Figure 19 — Branches du dépôt : une branche par membre, fusion vers <code>develop</code> par Pull Request, puis <code>develop</code> → <code>main</code> à chaque version</p>
-
+<!-- ============================ 06 PLANNING ============================ -->
+<h1 class="chapter"><span class="num">06</span>Planning et livrables</h1>
 <table>
-  <tr><th style="width:36%">Branche</th><th style="width:24%">Propriétaire</th><th>Règle</th></tr>
-  <tr><td><code>main</code></td><td>Youssef (Tech Lead)</td><td>Protégée ; fusion uniquement depuis <code>develop</code> lors d'une version (v0.1, v0.5, v1.0)</td></tr>
-  <tr><td><code>develop</code></td><td>Équipe</td><td>Protégée ; fusion par Pull Request avec 1 approbation minimum</td></tr>
-  <tr><td><code>feature/customer-interface</code></td><td>Youssef LAGMOUCH</td><td>Interface Customer + socle Auth / navigation / panier</td></tr>
-  <tr><td><code>feature/shop-owner-interface</code></td><td>Safwan MANSRIT</td><td>Interface Shop Owner + Design System</td></tr>
-  <tr><td><code>feature/delivery-company-interface</code></td><td>Ali IDRISSI MAMAR</td><td>Interface Delivery Company + dossier <code>functions/</code> (API)</td></tr>
-  <tr><td><code>feature/courier-interface</code></td><td>Hatim ENNAWAZI</td><td>Interface Courier + carte / GPS + notifications</td></tr>
-  <tr><td><code>feature/admin-interface</code></td><td>Amine EL BAHRAOUI</td><td>Interface Admin + ESLint/Prettier, seed, tests</td></tr>
-  <tr><td><code>fix/&lt;description&gt;</code></td><td>Tous</td><td>Corrections ponctuelles depuis <code>develop</code></td></tr>
+  <tr><th style="width:24%">Étape</th><th style="width:20%">Dates indicatives</th><th>Ce qui doit être fait</th></tr>
+  <tr><td><b>0. Démarrage</b></td><td>15 – 24 déc. 2026</td><td>Projet de départ sur GitHub (Youssef), socle du backend (Ali), maquettes Figma et thème (Safwan), règles de code et données de test (Amine).</td></tr>
+  <tr><td><b>1. Socle commun</b></td><td>28 déc. – 3 janv.</td><td>Connexion et navigation par rôle, composants communs, carte partagée (Hatim).</td></tr>
+  <tr><td><b>2. Interfaces</b></td><td>4 – 17 janv. 2027</td><td>Chaque membre développe sur son PC son interface, ses routes et ses données, en parallèle.</td></tr>
+  <tr><td><b>3. Connexion & tests</b></td><td>18 – 27 janv.</td><td>Fusion dans <code>develop</code>, test d'une commande complète sur 5 téléphones, corrections, APK.</td></tr>
+  <tr><td><b>4. Soutenance</b></td><td>29 janv. 2027</td><td>Démonstration devant Pr. Fatima Zahra FAGROUD.</td></tr>
 </table>
 
-<h2>10.2 Mise en place sur le PC de chaque membre</h2>
-<pre><span class="file">Terminal — à exécuter une seule fois</span><code class="language-bash"># 1. Cloner le dépôt
-git clone https://github.com/lagmouchyoussef/delivergo-app.git
-cd delivergo-app
+<h2>Livrables</h2>
+<ul>
+  <li>L'application mobile complète (5 interfaces) et le fichier <b>APK</b> Android.</li>
+  <li>Le code source sur GitHub, version finale sur <code>main</code>.</li>
+  <li>La collection Postman de l'API et les maquettes Figma.</li>
+  <li>Ce cahier des charges et la présentation de soutenance.</li>
+</ul>
 
-# 2. Se placer sur develop et créer SA branche (exemple : Safwan)
-git checkout develop
-git pull origin develop
-git checkout -b feature/shop-owner-interface
-git push -u origin feature/shop-owner-interface
+<div class="callout ok"><span class="t">Critère de réussite</span>
+Sur 5 téléphones (un par interface), une commande passée par le Customer est acceptée par le Shop Owner, affectée par la Delivery Company, livrée par le Courier, et visible par l'Admin, chacun voyant les changements en quelques secondes.</div>
 
-# 3. Installer les dépendances et configurer l'environnement
-npm install
-cp .env.example .env          # renseigner EXPO_PUBLIC_API_URL et la config Firebase
-
-# 4. Lancer l'application et scanner le QR code avec Expo Go
-npx expo start</code></pre>
-
-<pre><span class="file">Terminal — cycle de travail quotidien</span><code class="language-bash"># Récupérer le travail fusionné des autres avant de commencer
-git checkout develop &amp;&amp; git pull origin develop
-git checkout feature/shop-owner-interface
-git merge develop
-
-# Travailler, vérifier, puis committer par petites étapes
-npm run lint
-git add src/features/shopOwner
-git commit -m "feat(shop-owner): add incoming orders screen"
-git push
-
-# Quand une fonctionnalité est terminée : ouvrir une Pull Request
-# feature/shop-owner-interface  →  develop   (sur GitHub)</code></pre>
-
-<h2>10.3 Convention de commits</h2>
-<p>Format <b>Conventional Commits</b>, en anglais : <code>type(scope): description</code></p>
-<table>
-  <tr><th style="width:14%">Type</th><th>Usage</th><th style="width:46%">Exemple</th></tr>
-  <tr><td><code>feat</code></td><td>Nouvelle fonctionnalité</td><td><code>feat(customer): add cart screen</code></td></tr>
-  <tr><td><code>fix</code></td><td>Correction de bug</td><td><code>fix(courier): stop GPS tracking after delivery</code></td></tr>
-  <tr><td><code>style</code></td><td>Mise en forme, UI sans logique</td><td><code>style(theme): adjust card shadow</code></td></tr>
-  <tr><td><code>refactor</code></td><td>Restructuration sans changement fonctionnel</td><td><code>refactor(api): extract order state machine</code></td></tr>
-  <tr><td><code>docs</code></td><td>Documentation</td><td><code>docs(api): document assign endpoint</code></td></tr>
-  <tr><td><code>chore</code></td><td>Configuration, dépendances</td><td><code>chore: configure eslint and prettier</code></td></tr>
-</table>
-
-<h2>10.4 Pull Requests et Definition of Done</h2>
-<div class="grid-2">
-  <div class="card"><h4>Règles de Pull Request</h4>
-    <ul class="small">
-      <li>Toujours vers <code>develop</code>, jamais directement vers <code>main</code>.</li>
-      <li>Titre au format commit ; description : ce qui change, captures d'écran, issue liée (<code>Closes #12</code>).</li>
-      <li>1 approbation minimum : le Lead UI/UX pour les écrans, le Lead Backend pour <code>functions/</code>, le Lead QA pour la configuration et les tests.</li>
-      <li>Conflits résolus par l'auteur de la PR, en local.</li>
-    </ul>
-  </div>
-  <div class="card"><h4>Definition of Done</h4>
-    <ul class="small">
-      <li>☐ L'écran respecte la maquette Figma et utilise le thème partagé.</li>
-      <li>☐ États Loading / Empty / Error gérés.</li>
-      <li>☐ Testé sur un téléphone réel via Expo Go.</li>
-      <li>☐ <code>npm run lint</code> sans erreur, aucun <code>console.log</code>.</li>
-      <li>☐ Endpoint(s) documenté(s) dans la collection Postman.</li>
-      <li>☐ PR relue, approuvée et fusionnée dans <code>develop</code>.</li>
-    </ul>
-  </div>
-</div>
-
-<!-- =====================================================================
-     11 — PLANNING
-     ===================================================================== -->
-<h1 class="chapter"><span class="num">11</span>Planning, livrables et recette</h1>
-
-<h2>11.1 Planning prévisionnel</h2>
-<p>Le projet est découpé en 4 sprints sur environ 7 semaines. Les dates sont indicatives et seront ajustées au calendrier officiel du module.</p>
-<figure>
-  <img src="diagrams/gantt.svg" alt="Diagramme de Gantt">
-  <figcaption><b>Figure 20</b> — Diagramme de Gantt prévisionnel</figcaption>
-</figure>
-
-<h2>11.2 Livrables</h2>
-<table>
-  <tr><th style="width:6%">#</th><th>Livrable</th><th style="width:22%">Responsable</th><th style="width:14%">Échéance</th></tr>
-  <tr><td>L1</td><td>Cahier des charges (ce document) + diagrammes UML</td><td>Youssef</td><td>Sprint 0</td></tr>
-  <tr><td>L2</td><td>Maquettes Figma des 5 interfaces + Design System</td><td>Safwan</td><td>Sprint 0</td></tr>
-  <tr><td>L3</td><td>Projet Firebase, modèle Firestore, contrat d'API, collection Postman</td><td>Ali</td><td>Sprint 0–1</td></tr>
-  <tr><td>L4</td><td>Socle de l'application (Auth, navigation par rôle, composants partagés)</td><td>Youssef · Safwan</td><td>Sprint 1</td></tr>
-  <tr><td>L5</td><td>Les 5 interfaces fonctionnelles, chacune sur sa branche puis fusionnée</td><td>Chaque membre</td><td>Sprint 2</td></tr>
-  <tr><td>L6</td><td>API REST déployée + règles de sécurité</td><td>Ali</td><td>Sprint 2</td></tr>
-  <tr><td>L7</td><td>Plan de tests, rapport de recette, script seed, APK Android</td><td>Amine</td><td>Sprint 3</td></tr>
-  <tr><td>L8</td><td>Code source final sur <code>main</code> (tag v1.0) + README + présentation de soutenance</td><td>Équipe</td><td>Sprint 3</td></tr>
-</table>
-
-<h2>11.3 Scénario de recette (démo de bout en bout)</h2>
-<div class="callout ok"><span class="t">Critère d'acceptation global</span>
-Sur 5 téléphones connectés simultanément (un par rôle), une commande créée par le Customer doit traverser tous les statuts jusqu'à <code>DELIVERED</code>, chaque acteur voyant les changements en moins de 3 secondes, et le Customer voyant le livreur se déplacer sur la carte.</div>
-<table>
-  <tr><th style="width:6%">#</th><th style="width:18%">Acteur</th><th>Action</th><th style="width:32%">Résultat attendu</th></tr>
-  <tr><td>0</td><td>Admin</td><td>Valide la boutique Atlas Bakery et la société Speedy Express</td><td>La boutique apparaît chez le Customer</td></tr>
-  <tr><td>1</td><td>Customer</td><td>Ajoute 3 produits d'Atlas Bakery au panier et valide</td><td>Commande <code>PENDING</code> créée ; stock décrémenté</td></tr>
-  <tr><td>2</td><td>Shop Owner</td><td>Reçoit la commande, l'accepte, la prépare, la marque prête</td><td>Statut <code>READY</code> visible chez le Customer</td></tr>
-  <tr><td>3</td><td>Delivery Company</td><td>Voit la commande prête et l'affecte à Karim</td><td>Statut <code>ASSIGNED</code> ; notification au Courier</td></tr>
-  <tr><td>4</td><td>Courier</td><td>Accepte, récupère le colis, démarre la course</td><td>Position visible sur la carte du Customer</td></tr>
-  <tr><td>5</td><td>Courier</td><td>Confirme la livraison et l'encaissement</td><td>Statut <code>DELIVERED</code> ; gains mis à jour</td></tr>
-  <tr><td>6</td><td>Customer</td><td>Note la boutique et le livreur</td><td>Note visible sur la fiche boutique</td></tr>
-  <tr><td>7</td><td>Courier</td><td>Tente d'appeler <code>PATCH /orders/:id/status</code> avec <code>READY</code></td><td>Refus <code>409 INVALID_TRANSITION</code></td></tr>
-  <tr><td>8</td><td>Admin</td><td>Consulte le tableau de bord, puis suspend un compte de test</td><td>Statistiques à jour ; le compte suspendu ne peut plus se connecter (403)</td></tr>
-</table>
-
-<h2>11.4 Analyse des risques</h2>
-<table>
-  <tr><th>Risque</th><th class="c" style="width:12%">Probabilité</th><th class="c" style="width:10%">Impact</th><th style="width:42%">Mesure préventive</th></tr>
-  <tr><td>Conflits Git lors des fusions</td><td class="c">Moyenne</td><td class="c">Moyen</td><td>Dossiers séparés par membre, <code>git merge develop</code> quotidien, PR petites et fréquentes</td></tr>
-  <tr><td>Interfaces visuellement incohérentes</td><td class="c">Moyenne</td><td class="c">Élevé</td><td>Design System livré en sprint 1, revue UI obligatoire, couleurs interdites en dur</td></tr>
-  <tr><td>API non prête quand les écrans le sont</td><td class="c">Élevée</td><td class="c">Élevé</td><td>Contrat d'API figé dès le sprint 0 ; données fictives dans les services en attendant</td></tr>
-  <tr><td>Offre Firebase (Cloud Functions nécessitent l'offre Blaze)</td><td class="c">Moyenne</td><td class="c">Moyen</td><td>Développement sur Emulator Suite ; alerte budgétaire sur le projet</td></tr>
-  <tr><td>GPS imprécis ou permission refusée</td><td class="c">Moyenne</td><td class="c">Moyen</td><td>Écran d'explication avant la demande de permission ; mode dégradé sans carte</td></tr>
-  <tr><td>Indisponibilité d'un membre</td><td class="c">Faible</td><td class="c">Élevé</td><td>Code documenté, revues croisées : chaque membre connaît au moins une autre interface</td></tr>
-</table>
-
-<!-- =====================================================================
-     12 — ANNEXES
-     ===================================================================== -->
-<h1 class="chapter"><span class="num">12</span>Annexes</h1>
-
-<h2>12.1 Glossaire</h2>
-<table>
-  <tr><th style="width:22%">Terme</th><th>Définition</th></tr>
-  <tr><td>API REST</td><td>Interface de programmation basée sur HTTP où chaque ressource (orders, shops…) est manipulée par les verbes GET, POST, PUT, PATCH, DELETE.</td></tr>
-  <tr><td>Cash on Delivery</td><td>Paiement en espèces à la remise du colis.</td></tr>
-  <tr><td>Cloud Functions</td><td>Fonctions serveur Node.js hébergées par Firebase ; elles exécutent l'API.</td></tr>
-  <tr><td>Design System</td><td>Ensemble de règles visuelles (couleurs, typographie, espacements) et de composants réutilisables partagés par toutes les interfaces.</td></tr>
-  <tr><td>Dispatcher</td><td>Personne de la société de livraison qui affecte les commandes aux livreurs.</td></tr>
-  <tr><td>Expo / Expo Go</td><td>Outils qui simplifient le développement React Native ; Expo Go permet de tester l'application sur un téléphone en scannant un QR code.</td></tr>
-  <tr><td>Firestore</td><td>Base de données NoSQL de Firebase, organisée en collections de documents, avec écoute temps réel.</td></tr>
-  <tr><td>ID token (JWT)</td><td>Jeton signé fourni par Firebase Auth et envoyé à l'API pour prouver l'identité de l'utilisateur.</td></tr>
-  <tr><td>MoSCoW</td><td>Méthode de priorisation : Must, Should, Could, Won't.</td></tr>
-  <tr><td>Pull Request (PR)</td><td>Demande de fusion d'une branche dans une autre, accompagnée d'une revue de code.</td></tr>
-  <tr><td>RACI</td><td>Matrice des responsabilités : Réalise, Approuve, Consulté, Informé.</td></tr>
-</table>
-
-<h2>12.2 Sources des diagrammes</h2>
-<p>Tous les diagrammes sont générés à partir de fichiers PlantUML versionnés dans <code>docs/cahier-des-charges/diagrams/*.puml</code>. Pour les modifier : éditer le fichier <code>.puml</code> puis relancer <code>npm run build</code> dans <code>docs/cahier-des-charges</code> (voir le README de ce dossier).</p>
-
-<h2>12.3 Validation du cahier des charges</h2>
-<p>Les signataires reconnaissent avoir pris connaissance du présent cahier des charges et s'engagent à en respecter le périmètre, les rôles et les conventions.</p>
+<h2>Validation</h2>
 <div class="sign-grid">
   <div><b>Encadrante</b>Pr. Fatima Zahra FAGROUD<br>Date et signature :</div>
-  <div><b>Youssef LAGMOUCH</b>Chef de projet · Tech Lead<br>Signature :</div>
-  <div><b>Safwan MANSRIT</b>Lead UI/UX Designer<br>Signature :</div>
-  <div><b>Ali IDRISSI MAMAR</b>Lead Backend · API<br>Signature :</div>
-  <div><b>Hatim ENNAWAZI</b>Lead Géolocalisation · Cartes<br>Signature :</div>
-  <div><b>Amine EL BAHRAOUI</b>Lead QA · Release<br>Signature :</div>
+  <div><b>Youssef LAGMOUCH</b>Chef de projet<br>Signature :</div>
+  <div><b>Safwan MANSRIT</b>Lead UI/UX<br>Signature :</div>
+  <div><b>Ali IDRISSI MAMAR</b>Lead Backend<br>Signature :</div>
+  <div><b>Hatim ENNAWAZI</b>Lead Cartes · GPS<br>Signature :</div>
+  <div><b>Amine EL BAHRAOUI</b>Lead Qualité<br>Signature :</div>
 </div>
 
 </body>

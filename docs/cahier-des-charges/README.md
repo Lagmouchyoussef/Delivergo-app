@@ -6,7 +6,7 @@ Professional specification document for the DeliverGo mobile app (EMSI · 4IIR �
 |------|---------|
 | `DeliverGo-Cahier-des-Charges.pdf` | **Final document** (ready to print / submit) |
 | `cahier-des-charges.html` + `styles.css` | Source of the document |
-| `diagrams/*.puml` → `diagrams/*.svg` | UML diagrams (PlantUML sources + rendered SVG) |
+| `diagrams/*.puml` → `diagrams/*.svg` | Architecture and API connection diagrams (PlantUML sources + SVG) |
 | `assets/` | Logos used on the cover |
 
 ## Logos

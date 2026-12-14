@@ -22,10 +22,10 @@ package "Application mobile — React Native (Expo) · JavaScript" as APP {
 
 cloud "Firebase (Google Cloud)" as FB {
   [Firebase\nAuthentication] as AUTH
-  package "Cloud Functions — API REST unifiée /api/v1" as CF {
+  package "Backend partagé — API REST /api/v1" as CF {
     [Express app] as EX
-    [Middlewares\nverifyToken · requireRole · validate] as MW
-    [Routers\nauth · shops · products · orders\ncompanies · couriers · stats] as RT
+    [Socle commun\nverifyToken · requireRole · orders.js] as MW
+    [Routes de chaque membre\ncustomer.js · shops.js · companies.js\ncouriers.js · admin.js] as RT
   }
   database "Cloud Firestore" as DB
   [Cloud Storage\n(images)] as ST

@@ -340,3 +340,9 @@ pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
 .sign-grid div { border: 1px dashed #CBD5E1; border-radius: 3mm; height: 30mm; padding: 2.5mm; font-size: 8.4pt; color: var(--muted); }
 .sign-grid b { color: var(--ink); display: block; }
 .small { font-size: 8.4pt; color: var(--muted); }
+
+/* ---------------- v2 : fiches membres compactes ---------------- */
+.member-grid { display: grid; grid-template-columns: 62mm 1fr; gap: 6mm; align-items: start; }
+.member-grid table { margin-top: 0; }
+ol.steps { padding-left: 5mm; font-size: 9pt; }
+ol.steps li { margin-bottom: 1.4mm; }

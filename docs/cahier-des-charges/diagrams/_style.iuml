@@ -4,52 +4,52 @@ skinparam defaultFontSize 12
 skinparam shadowing false
 skinparam roundCorner 10
 skinparam backgroundColor transparent
-skinparam ArrowColor #0F4C81
+skinparam ArrowColor #1E3A8A
 skinparam ArrowThickness 1.2
 skinparam ArrowFontColor #334155
 skinparam ArrowFontSize 11
-skinparam actorBorderColor #0F4C81
+skinparam actorBorderColor #1E3A8A
 skinparam actorBackgroundColor #FFF4EB
 skinparam actorFontStyle bold
 skinparam usecase {
-  BackgroundColor #F1F6FC
-  BorderColor #0F4C81
+  BackgroundColor #EFF4FF
+  BorderColor #1E3A8A
   FontColor #0F172A
 }
 skinparam rectangle {
-  BorderColor #0F4C81
-  FontColor #0F4C81
+  BorderColor #1E3A8A
+  FontColor #1E3A8A
   FontStyle bold
 }
 skinparam package {
   BorderColor #94A3B8
-  FontColor #0F4C81
+  FontColor #1E3A8A
 }
 skinparam class {
   BackgroundColor #FFFFFF
-  BorderColor #0F4C81
-  HeaderBackgroundColor #0F4C81
+  BorderColor #1E3A8A
+  HeaderBackgroundColor #1E3A8A
   FontColor #FFFFFF
   AttributeFontColor #0F172A
-  StereotypeFontColor #FFD7B5
+  StereotypeFontColor #FED7AA
 }
-skinparam stereotypeCBackgroundColor #FF7A1A
+skinparam stereotypeCBackgroundColor #F97316
 skinparam sequence {
   LifeLineBorderColor #94A3B8
-  LifeLineBackgroundColor #F1F6FC
-  ParticipantBackgroundColor #0F4C81
-  ParticipantBorderColor #0F4C81
+  LifeLineBackgroundColor #EFF4FF
+  ParticipantBackgroundColor #1E3A8A
+  ParticipantBorderColor #1E3A8A
   ParticipantFontColor #FFFFFF
   ActorBackgroundColor #FFF4EB
-  ActorBorderColor #FF7A1A
+  ActorBorderColor #F97316
   BoxBorderColor #CBD5E1
-  GroupBorderColor #FF7A1A
+  GroupBorderColor #F97316
   GroupBackgroundColor #FFF4EB
-  DividerBackgroundColor #F1F6FC
+  DividerBackgroundColor #EFF4FF
 }
 skinparam database {
   BackgroundColor #FFF4EB
-  BorderColor #FF7A1A
+  BorderColor #F97316
 }
 skinparam note {
   BackgroundColor #FFFBEB
@@ -57,29 +57,29 @@ skinparam note {
   FontColor #451A03
 }
 skinparam state {
-  BackgroundColor #F1F6FC
-  BorderColor #0F4C81
+  BackgroundColor #EFF4FF
+  BorderColor #1E3A8A
   FontColor #0F172A
-  StartColor #0F4C81
-  EndColor #0F4C81
+  StartColor #1E3A8A
+  EndColor #1E3A8A
 }
 skinparam activity {
-  BackgroundColor #F1F6FC
-  BorderColor #0F4C81
+  BackgroundColor #EFF4FF
+  BorderColor #1E3A8A
   DiamondBackgroundColor #FFF4EB
-  DiamondBorderColor #FF7A1A
+  DiamondBorderColor #F97316
 }
 skinparam partition {
   BorderColor #94A3B8
 }
 skinparam swimlaneBorderColor #94A3B8
-skinparam swimlaneTitleFontColor #0F4C81
+skinparam swimlaneTitleFontColor #1E3A8A
 skinparam swimlaneTitleFontStyle bold
 skinparam component {
-  BackgroundColor #F1F6FC
-  BorderColor #0F4C81
+  BackgroundColor #EFF4FF
+  BorderColor #1E3A8A
 }
 skinparam node {
   BackgroundColor #FFFFFF
-  BorderColor #0F4C81
+  BorderColor #1E3A8A
 }

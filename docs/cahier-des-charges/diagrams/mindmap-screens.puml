@@ -2,9 +2,9 @@
 !include _style.iuml
 <style>
 mindmapDiagram {
-  node { BackgroundColor #F1F6FC; LineColor #0F4C81; FontName Inter; FontSize 12; RoundCorner 12 }
-  rootNode { BackgroundColor #0F4C81; FontColor #FFFFFF; FontStyle bold }
-  :depth(1) { BackgroundColor #FF7A1A; FontColor #FFFFFF; FontStyle bold }
+  node { BackgroundColor #EFF4FF; LineColor #1E3A8A; FontName Inter; FontSize 12; RoundCorner 12 }
+  rootNode { BackgroundColor #1E3A8A; FontColor #FFFFFF; FontStyle bold }
+  :depth(1) { BackgroundColor #F97316; FontColor #FFFFFF; FontStyle bold }
 }
 </style>
 * DeliverGo App
@@ -23,6 +23,13 @@ mindmapDiagram {
 *** OrderTrackingScreen
 *** OrdersHistoryScreen
 *** ProfileScreen
+** Admin
+*** AdminDashboardScreen
+*** ApprovalsScreen
+*** UsersScreen
+*** UserDetailsScreen
+*** AllOrdersScreen
+*** CategoriesScreen
 left side
 ** Shop Owner
 *** DashboardScreen

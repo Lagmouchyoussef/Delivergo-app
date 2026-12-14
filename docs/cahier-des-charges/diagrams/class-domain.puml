@@ -9,6 +9,7 @@ enum Role <<enumeration>> {
   SHOP_OWNER
   COMPANY_ADMIN
   COURIER
+  ADMIN
 }
 enum OrderStatus <<enumeration>> {
   PENDING
@@ -30,6 +31,7 @@ class User <<users>> {
   +phone : string
   +role : Role
   +avatarUrl : string
+  +isActive : boolean
   +createdAt : Timestamp
 }
 class Address {
@@ -47,6 +49,7 @@ class Shop <<shops>> {
   +imageUrl : string
   +address : Address
   +isOpen : boolean
+  +isApproved : boolean
   +rating : number
   +partnerCompanyId : string
 }
@@ -95,6 +98,7 @@ class DeliveryCompany <<companies>> {
   +name : string
   +zones : string[]
   +baseFee : number
+  +isApproved : boolean
   +phone : string
 }
 class Courier <<couriers>> {

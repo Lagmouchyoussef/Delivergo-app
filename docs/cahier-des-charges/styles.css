@@ -3,10 +3,10 @@
    Palette alignée sur le Design System de l'application
    ========================================================= */
 :root {
-  --primary: #0F4C81;
-  --primary-700: #0B3A63;
-  --primary-50: #F1F6FC;
-  --accent: #FF7A1A;
+  --primary: #1E3A8A;
+  --primary-700: #172E6E;
+  --primary-50: #EFF4FF;
+  --accent: #F97316;
   --accent-50: #FFF4EB;
   --success: #16A34A;
   --warning: #F59E0B;
@@ -16,10 +16,11 @@
   --muted: #64748B;
   --line: #E2E8F0;
   --bg-soft: #F8FAFC;
-  --customer: #FF7A1A;
+  --customer: #F97316;
   --shop: #0D9488;
   --company: #4F46E5;
   --courier: #16A34A;
+  --admin: #DB2777;
 }
 
 @page { size: A4; margin: 22mm 16mm 20mm 16mm; }
@@ -78,7 +79,7 @@ h1, h2, h3, h4 { break-after: avoid; }
   page: cover;
   height: 297mm; width: 210mm;
   position: relative; overflow: hidden;
-  background: linear-gradient(160deg, #0F4C81 0%, #0B3A63 55%, #08294A 100%);
+  background: linear-gradient(150deg, #2563EB 0%, #1E3A8A 50%, #14245C 100%);
   color: #fff;
   padding: 18mm 18mm 16mm;
   display: flex; flex-direction: column;
@@ -86,7 +87,7 @@ h1, h2, h3, h4 { break-after: avoid; }
 .cover::before {
   content: ""; position: absolute; right: -60mm; top: 70mm;
   width: 190mm; height: 190mm; border-radius: 50%;
-  border: 26mm solid rgba(255, 122, 26, 0.10);
+  border: 26mm solid rgba(249, 115, 22, 0.12);
 }
 .cover::after {
   content: ""; position: absolute; left: -40mm; bottom: -50mm;
@@ -98,7 +99,7 @@ h1, h2, h3, h4 { break-after: avoid; }
   background: #fff; border-radius: 4mm; padding: 3mm 5mm;
   display: flex; align-items: center; justify-content: center; height: 22mm;
 }
-.logo-box img { max-height: 16mm; max-width: 62mm; }
+.logo-box img { max-height: 15mm; max-width: 72mm; }
 .emsi-fallback { display: flex; align-items: center; gap: 3mm; }
 .emsi-fallback .mark {
   font-weight: 900; font-size: 20pt; color: #fff; background: #00813F;
@@ -115,20 +116,20 @@ h1, h2, h3, h4 { break-after: avoid; }
 .cover h1 span { color: var(--accent); }
 .cover .tagline { font-size: 14pt; opacity: .92; margin: 0 0 8mm; max-width: 150mm; }
 .cover .product-logo { background: #fff; display: inline-flex; padding: 4mm 6mm; border-radius: 5mm; margin-bottom: 6mm; }
-.cover .product-logo img { height: 20mm; }
+.cover .product-logo img { height: 24mm; }
 .cover-chips { display: flex; gap: 2.5mm; flex-wrap: wrap; margin-top: 2mm; }
 .cover-chips span {
   border: 1px solid rgba(255,255,255,.35); border-radius: 10mm; padding: 1.2mm 3.5mm; font-size: 8.5pt;
 }
 .cover-bottom { margin-top: auto; position: relative; z-index: 2; }
 .cover-team {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-bottom: 7mm;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.4mm; margin-bottom: 7mm;
 }
 .cover-team div {
   background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16);
-  border-radius: 3mm; padding: 3mm; font-size: 8.4pt; line-height: 1.35;
+  border-radius: 3mm; padding: 2.6mm; font-size: 7.8pt; line-height: 1.35;
 }
-.cover-team b { display: block; color: #fff; font-size: 9pt; }
+.cover-team b { display: block; color: #fff; font-size: 8.4pt; }
 .cover-team i { font-style: normal; color: #FFC79E; font-size: 7.8pt; }
 .cover-meta {
   display: flex; justify-content: space-between; font-size: 8.5pt; opacity: .85;
@@ -174,6 +175,8 @@ td.c, th.c { text-align: center; }
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; }
 .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+.grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.6mm; }
+.grid-5 .card { padding: 3mm; }
 .card {
   border: 1px solid var(--line); border-radius: 3mm; padding: 3.5mm 4mm; background: #fff;
 }
@@ -225,10 +228,11 @@ figcaption b { color: var(--primary); font-style: normal; }
   background: rgba(0,0,0,.22); padding: 1.5mm 3mm; border-radius: 2mm;
 }
 .member-body { padding: 4mm 5mm; }
-.bg-customer { background: linear-gradient(120deg, #E8650C, #FF7A1A); }
+.bg-customer { background: linear-gradient(120deg, #EA580C, #F97316); }
 .bg-shop { background: linear-gradient(120deg, #0B7A70, #0D9488); }
 .bg-company { background: linear-gradient(120deg, #3730A3, #4F46E5); }
 .bg-courier { background: linear-gradient(120deg, #15803D, #16A34A); }
+.bg-admin { background: linear-gradient(120deg, #BE185D, #DB2777); }
 
 /* ---------------- Couleurs / design system ---------------- */
 .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2.5mm; margin: 2mm 0 4mm; }

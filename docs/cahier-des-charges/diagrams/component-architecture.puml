@@ -8,6 +8,7 @@ package "Application mobile — React Native (Expo) · JavaScript" as APP {
     [Shop Owner\nscreens] as SS
     [Company\nscreens] as DS
     [Courier\nscreens] as KS
+    [Admin\nscreens] as AS
   }
   package "Couche partagée (src/)" {
     [Design System\ntheme + components] as UI
@@ -35,10 +36,12 @@ CS --> UI
 SS --> UI
 DS --> UI
 KS --> UI
+AS --> UI
 CS --> SRV
 SS --> SRV
 DS --> SRV
 KS --> SRV
+AS --> SRV
 NAV --> CTX
 CTX --> FSDK
 SRV --> HTTP

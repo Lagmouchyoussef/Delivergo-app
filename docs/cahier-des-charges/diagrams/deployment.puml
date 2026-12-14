@@ -3,7 +3,7 @@
 node "Smartphone Android / iOS" as P {
   artifact "DeliverGo.apk / Expo Go" as A
 }
-node "PC développeur (x4)" as DEV {
+node "PC développeur (x5)" as DEV {
   artifact "Expo CLI\n(npx expo start)" as EXPO
   artifact "Firebase Emulator Suite\n(Auth · Firestore · Functions)" as EMU
 }

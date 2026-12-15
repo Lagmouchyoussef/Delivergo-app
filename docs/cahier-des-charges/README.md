@@ -1,6 +1,6 @@
 # DeliverGo — Cahier des charges
 
-Professional specification document for the DeliverGo mobile app (EMSI · 4IIR · G9/G92 · Développement Mobile, supervised by Pr. Fatima Zahra Fagroud).
+Professional specification document for the DeliverGo mobile app (EMSI · 4IIR · G9 · Développement Mobile, supervised by Pr. Fatima Zahra Fagroud).
 
 | File | Content |
 |------|---------|

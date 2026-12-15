@@ -15,13 +15,13 @@ API -> DB : shops.isApproved = true
 C -> API : GET /shops  ·  POST /orders
 API -> DB : orders.status = PENDING
 DB --> S : nouvelle commande (temps réel)
-S -> API : PATCH /orders/:id/status (ACCEPTED → READY)
+S -> API : PATCH /orders/:id/accept  ·  /ready
 DB --> D : commande READY (temps réel)
 D -> API : PATCH /orders/:id/assign { courierId }
 DB --> K : livraison ASSIGNED (temps réel)
-K -> API : PATCH /orders/:id/status (PICKED_UP → IN_TRANSIT)
+K -> API : PATCH /orders/:id/delivery-status (PICKED_UP → IN_TRANSIT)
 K -> API : PUT /couriers/me/location
-DB --> C : statut + position du livreur
-K -> API : PATCH /orders/:id/status (DELIVERED)
+DB --> C : statut + position du Courier
+K -> API : PATCH /orders/:id/delivery-status (DELIVERED)
 DB --> A : statistiques mises à jour
 @enduml

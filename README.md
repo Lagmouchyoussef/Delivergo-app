@@ -234,13 +234,13 @@ When in doubt, ask before forcing anything. Never use `git push --force` on `dev
 
 ## Team
 
-| Member | Role | Module |
-| --- | --- | --- |
-| Youssef Lagmouch | Team lead | Coordination, authentication, navigation |
-| [Name] | Developer | Customer interface |
-| [Name] | Developer | Shop admin interface |
-| [Name] | Developer | Delivery company interface |
-| [Name] | Developer | Courier interface |
+| Member | Interface | Branch | Shared responsibility |
+| --- | --- | --- | --- |
+| Youssef LAGMOUCH | Customer | `feature/customer-interface` | Project lead: starter project, sign-in and role-based navigation, approves merges |
+| Safwan MANSRIT | Shop Owner | `feature/shop-owner-interface` | UI/UX lead: shared visuals (logos, background, icons) |
+| Ali IDRISSI MAMAR | Delivery Company | `feature/delivery-company-interface` | Backend lead: shared API base, order handling |
+| Hatim ENNAWAZI | Courier | `feature/courier-interface` | Maps and GPS lead |
+| Amine EL BAHRAOUI | Admin | `feature/admin-interface` | Quality lead: code rules, test data, final tests, APK |
 
 ---
 
